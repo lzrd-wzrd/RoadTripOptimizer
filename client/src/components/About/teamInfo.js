@@ -1,4 +1,5 @@
 import memberPic from "@static/images/Placeholder.jpg";
+import MAprofile from "@static/images/MAprofile.jpg";
 import teamPic from "@static/images/PlaceholderTeam.jpg";
 
 export const teamData =
@@ -20,7 +21,7 @@ export const memberData = [
         name: "Team Member 2 ",
         bio: "Bio Here",
         homeTown: "Hometown",
-        imagePath: memberPic
+        imagePath: MAprofile
     },
     {
         name: "Team Member 3",
