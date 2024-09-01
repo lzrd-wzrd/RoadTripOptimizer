@@ -11,7 +11,7 @@ export const teamData =
 
 export const memberData = [
     {
-        name: "Team Member 1",
+        name: "Paulo McKone",
         bio: "Bio Here",
         homeTown: "Hometown",
         imagePath: memberPic
