@@ -19,9 +19,9 @@ export const memberData = [
         imagePath: PMImage
     },
     {
-        name: "Team Member 2 ",
+        name: "Matthew Allpass",
         bio: "Hi, I'm Matthew Allpass, a senior Computer Science student at CSU. I enjoy working on machine learning and computer vision projects as well as anything networking. I love to cook, lift weights, and play video games in my free time.",
-        homeTown: "Hometown",
+        homeTown: "Denver",
         imagePath: MAprofile
     },
     {
