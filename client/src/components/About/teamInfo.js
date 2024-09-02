@@ -14,8 +14,8 @@ export const teamData =
 export const memberData = [
     {
         name: "Paulo McKone",
-        bio: "Bio Here",
-        homeTown: "Hometown",
+        bio: "Hi, I'm Paulo McKone, a third-year Computer Science student with a concentration in networks and security systems. My academic interests include Python and Java, and I have little knowledge of SQL. I would like to learn more about cybersecurity as that is my end goal in life is to enter the field of cybersecurity. Some things that I like to do for fun are play soccer and video games.",
+        homeTown: "San Diego",
         imagePath: PMImage
     },
     {
