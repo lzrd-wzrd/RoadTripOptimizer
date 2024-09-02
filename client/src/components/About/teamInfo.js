@@ -2,6 +2,7 @@ import memberPic from "@static/images/Placeholder.jpg";
 import MAprofile from "@static/images/MAprofile.jpg";
 import PMImage from "@static/images/PMImage.jpg";
 import teamPic from "@static/images/PlaceholderTeam.jpg";
+import IOImage from "@static/images/Headshot_resized.jpeg";
 
 export const teamData =
     {
@@ -28,7 +29,7 @@ export const memberData = [
         name: "Ian Osborn",
         bio: "Hi, I'm Ian Osborn, a second bachelor's student with a degree in Biology. I'm still deciding which concentration I'll pursue in my Computer Science degree. Most of my programming experience has been in Python and Java, but I have some knowledge of C, C#, and JavaScript. I love to spend time in nature, bouldering and trail running.",
         homeTown: "Hometown",
-        imagePath: memberPic
+        imagePath: IOImage
     },
     {
         name: "Team Member 4",
