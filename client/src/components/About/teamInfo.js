@@ -25,7 +25,7 @@ export const memberData = [
         imagePath: MAprofile
     },
     {
-        name: "Team Member 3",
+        name: "Ian Osborn",
         bio: "Bio Here",
         homeTown: "Hometown",
         imagePath: memberPic
