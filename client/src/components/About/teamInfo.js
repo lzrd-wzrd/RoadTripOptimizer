@@ -1,7 +1,7 @@
 import memberPic from "@static/images/Placeholder.jpg";
 import MAprofile from "@static/images/MAprofile.jpg";
 import PMImage from "@static/images/PMImage.jpg";
-import teamPic from "@static/images/PlaceholderTeam.jpg";
+import teamPic from "@static/images/teamPic.jpg";
 import IOImage from "@static/images/Headshot_resized.jpg";
 
 export const teamData =
