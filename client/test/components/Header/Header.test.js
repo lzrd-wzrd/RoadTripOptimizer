@@ -14,7 +14,7 @@ describe('Header', () => {
 		},
 		disableRemoveAll: true,
 		serverSettings: {
-			serverConfig: { requestType: 'config', serverName: 't00' },
+			serverConfig: { requestType: 'config', serverName: 't21' },
 			serverUrl: 'http://localhost:8000',
 		},
 		processServerConfigSuccess: jest.fn(),
