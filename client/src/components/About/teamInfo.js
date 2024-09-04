@@ -9,7 +9,7 @@ import NSpic from "@static/images/nolan314.jpg";
 
 export const teamData =
     {
-        teamName: "Team Name",
+        teamName: "Team Placeholder",
         missionStatement: "Our mission is to deliver reliable software solutions through agile development practices, prioritizing effective communication, accountability, and shared responsibility within our team.",
         imagePath: teamPic,
     };
