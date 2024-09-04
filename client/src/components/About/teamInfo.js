@@ -4,11 +4,13 @@ import PMImage from "@static/images/PMImage.jpg";
 import teamPic from "@static/images/teamPic.jpg";
 import IOImage from "@static/images/Headshot_resized.jpg";
 import KeshavPic from "@static/images/KeshavPic.jpg";
+import NSpic from "@static/images/nolan314.jpg";
+
 
 export const teamData =
     {
         teamName: "Team Name",
-        missionStatement: "Mission Statement",
+        missionStatement: "Our mission is to deliver reliable software solutions through agile development practices, prioritizing effective communication, accountability, and shared responsibility within our team.",
         imagePath: teamPic,
     };
 
@@ -42,6 +44,6 @@ export const memberData = [
         name: "Nolan Schroeder",
         bio: "I am a senior at CSU Going for a Bachelor in Computer Science with a concentration in Computer Science, I am adverse in Java but also know Python, C, C++. My goal is to work at either a Gaming development studio or a virtual reality company. I was named first-team Allstate 3 years in a row for soccer in high school with many D2 scholarship offers. I also enjoy games in my free time mainly MMO games.",
         homeTown: "Highlands Ranch",
-        imagePath: memberPic
+        imagePath: NSpic
     },
 ];
