@@ -5,6 +5,7 @@ import teamPic from "@static/images/teamPic.jpg";
 import IOImage from "@static/images/Headshot_resized.jpg";
 import KeshavPic from "@static/images/KeshavPic.jpg";
 
+
 export const teamData =
     {
         teamName: "Team Name",
