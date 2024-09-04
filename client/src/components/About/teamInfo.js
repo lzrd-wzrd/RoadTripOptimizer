@@ -7,7 +7,7 @@ import IOImage from "@static/images/Headshot_resized.jpg";
 export const teamData =
     {
         teamName: "Team Name",
-        missionStatement: "Mission Statement",
+        missionStatement: "Our mission is to deliver reliable software solutions through agile development practices, prioritizing effective communication, accountability, and shared responsibility within our team.",
         imagePath: teamPic,
     };
 
