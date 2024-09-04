@@ -37,7 +37,7 @@ export const memberData = [
     {
         name: "Keshav Joshi",
         bio: "Hi, I'm Keshav Joshi, a Computer Science junior at Colorado State University (CSU). My academic interests include Python, Java, machine learning, and robotics. I’m passionate about using these skills to solve problems and aim to work with robotics in the future. I enjoy playing basketball, hitting the golf course, and trying new foods in my free time.",
-        homeTown: "Hometown",
+        homeTown: "Boulder",
         imagePath: KeshavPic
     },
     {
