@@ -15,7 +15,7 @@ public class ConfigRequest extends Request {
 
     @Override
     public void buildResponse() {
-        serverName = "t21 Team Placeholder";
+        serverName = "t00 team name";
         features = new ArrayList<>();
         features.add("config");
         log.trace("buildResponse -> {}", this);
