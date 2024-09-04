@@ -32,7 +32,7 @@ export const memberData = [
         imagePath: IOImage
     },
     {
-        name: "Team Member 4",
+        name: "Keshav Joshi",
         bio: "Bio Here",
         homeTown: "Hometown",
         imagePath: memberPic
