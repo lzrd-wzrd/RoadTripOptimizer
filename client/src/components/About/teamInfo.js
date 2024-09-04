@@ -38,9 +38,9 @@ export const memberData = [
         imagePath: memberPic
     },
     {
-        name: "Team Member 5",
-        bio: "Bio Here",
-        homeTown: "Hometown",
+        name: "Nolan Schroeder",
+        bio: "I am a senior at CSU Going for a Bachelor in Computer Science with a concentration in Computer Science, I am adverse in Java but also know Python, C, C++. My goal is to work at either a Gaming development studio or a virtual reality company. I was named first-team Allstate 3 years in a row for soccer in high school with many D2 scholarship offers. I also enjoy games in my free time mainly MMO games.",
+        homeTown: "Highlands Ranch",
         imagePath: memberPic
     },
 ];
