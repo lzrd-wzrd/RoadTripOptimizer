@@ -3,7 +3,7 @@ import MAprofile from "@static/images/MAprofile.jpg";
 import PMImage from "@static/images/PMImage.jpg";
 import teamPic from "@static/images/teamPic.jpg";
 import IOImage from "@static/images/Headshot_resized.jpg";
-import KeshavPic from "@static/images/KeshavPic.jpg";
+import NewPic from "@static/images/NewPic.jpg";
 import NSpic from "@static/images/nolan314.jpg";
 
 
@@ -38,7 +38,7 @@ export const memberData = [
         name: "Keshav Joshi",
         bio: "Hi, I'm Keshav Joshi, a Computer Science junior at Colorado State University (CSU). My academic interests include Python, Java, machine learning, and robotics. I’m passionate about using these skills to solve problems and aim to work with robotics in the future. I enjoy playing basketball, hitting the golf course, and trying new foods in my free time.",
         homeTown: "Boulder",
-        imagePath: KeshavPic
+        imagePath: NewPic
     },
     {
         name: "Nolan Schroeder",
