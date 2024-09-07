@@ -18,17 +18,35 @@ jobs:
         node-version: [18.x]
 
     steps:
-    - name: Fail on release if outside sprint dates
+    - name: Release soundness checks
       run: |
         now="$(date +'%Y.%m.%d.%H.%M')"
         if [[ $now < "${{ vars.SPRINT_BEGIN }}" || "${{ vars.SPRINT_END }}" < $now ]]; then
-          echo "Releases can not be deployed outside of the sprint dates"
+          echo "Releases can not be deployed outside of the sprint dates."
           echo "Sprint begin date:      ${{ vars.SPRINT_BEGIN }}"
           echo "Sprint end date:        ${{ vars.SPRINT_END }}"
           echo "Attempted release date: $now"
           exit 1
         fi
+        if [[ ! ${{ github.ref_name }} =~ ^v([1-5]).(0|[1-9][0-9]*)$ ]]; then
+          echo "Release tag not in expected format. (vX.X)"
+          echo "In your tag, the major version should be your sprint number and the minor version should be 0 or another integer without leading zeros."
+          exit 1
+        fi
       if: github.event_name == 'release'
+    
+    - name: Pull request soundness checks
+      run: |
+        if [[ ! ${{ github.ref_name }} =~ ^([0-9]+)/merge$ ]]; then
+          echo "Your pull was submitted before a runner could be assigned to it."
+          echo "Do not merge before your code is tested on our servers."
+          exit 1
+        fi
+      if: github.event_name != 'release'
+
+    - name: Prepare for checkout # Avoids broken submodule self-hosted runner bug on checkout v2
+      run: |
+        git checkout -f $(git -c user.name="CS314 Runner" -c user.email="cs314@colostate.edu" commit-tree $(git hash-object -t tree /dev/null) < /dev/null) || :
 
     - uses: actions/checkout@v2
 
