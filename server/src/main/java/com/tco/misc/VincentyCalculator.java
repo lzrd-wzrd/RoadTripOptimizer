@@ -6,7 +6,7 @@ import com.tco.misc.GeographicCoordinate;
 public class VincentyCalculator implements DistanceCalculator {
 
     @Override
-    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2) {
+    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2, double earthRadius) {
         
         // Return fixed value for testing
         return 67890;
