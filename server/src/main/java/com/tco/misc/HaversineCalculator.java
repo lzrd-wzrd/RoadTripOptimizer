@@ -4,9 +4,13 @@ import com.tco.misc.DistanceCalculator;
 import com.tco.misc.GeographicCoordinate;
 
 public class HaversineCalculator implements DistanceCalculator {
+    private final double earthRadius;
+    public HaversineCalculator(double earthRadius){
+        this.earthRadius = earthRadius;
+    }
 
     @Override
-    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2, double earthRadius) {
+    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2) {
         double lat1 = coord1.latRadians();
         double lat2 = coord2.latRadians();
         double lon1 = coord1.lonRadians();
