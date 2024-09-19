@@ -9,6 +9,6 @@ public class VincentyCalculator implements DistanceCalculator {
     public long between(GeographicCoordinate coord1, GeographicCoordinate coord2) {
         
         // Return fixed value for testing
-        return 67890
+        return 67890;
     }
 }
