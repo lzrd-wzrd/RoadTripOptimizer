@@ -4,11 +4,7 @@ import com.tco.misc.DistanceCalculator;
 import com.tco.misc.GeographicCoordinate;
 
 public class HaversineCalculator implements DistanceCalculator {
-    private final earthRadius;
-
-    public HaversineCalculator(){
-        this.earthRadius = 6371.0; //earthradius in KM
-    }
+    private final double earthRadius;
     public HaversineCalculator(double earthRadius){
         this.earthRadius = earthRadius;
     }
