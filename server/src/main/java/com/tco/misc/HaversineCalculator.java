@@ -1,4 +1,4 @@
-package main.java.com.tco.misc;
+package com.tco.misc;
 
 import com.tco.misc.DistanceCalculator;
 import com.tco.misc.GeographicCoordinate;
