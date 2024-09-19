@@ -5,7 +5,7 @@ import com.tco.misc.GeographicCoordinate;
 
 public class HaversineCalculator implements DistanceCalculator {
 
-     @Override
+    @Override
     public long between(GeographicCoordinate coord1, GeographicCoordinate coord2, double earthRadius) {
         double lat1 = coord1.latRadians();
         double lat2 = coord2.latRadians();
