@@ -5,9 +5,17 @@ import com.tco.misc.GeographicCoordinate;
 
 public class HaversineCalculator implements DistanceCalculator {
 
-    @Override
-    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2) {
-        // Return a fixed value for testing purposes
-        return 12345L;
+     @Override
+    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2, double earthRadius) {
+        double lat1 = coord1.latRadians();
+        double lat2 = coord2.latRadians();
+        double lon1 = coord1.lonRadians();
+        double lon2 = coord2.lonRadians();
+
+        double dLat = lat2 - lat1;
+        double dLon = lon2 - lon1;
+        double a = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon/2) * Math.sin(dLon/2);
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        return (long) (earthRadius * c);
     }
 }
