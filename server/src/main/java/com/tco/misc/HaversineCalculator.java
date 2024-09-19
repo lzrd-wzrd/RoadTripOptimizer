@@ -15,7 +15,7 @@ public class HaversineCalculator implements DistanceCalculator {
         double dLat = lat2 - lat1;
         double dLon = lon2 - lon1;
         double haversineValue = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon/2) * Math.sin(dLon/2);
-        double centralAngle = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        double centralAngle = 2 * Math.atan2(Math.sqrt(haversineValue), Math.sqrt(1-haversineValue));
         return (long) (earthRadius * centralAngle);
     }
 }
