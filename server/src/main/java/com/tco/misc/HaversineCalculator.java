@@ -10,7 +10,7 @@ public class HaversineCalculator implements DistanceCalculator {
     }
 
     @Override
-    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2) {
+    public long between(GeographicCoordinate coord1, GeographicCoordinate coord2, double earthRadius) {
         double lat1 = coord1.latRadians();
         double lat2 = coord2.latRadians();
         double lon1 = coord1.lonRadians();
