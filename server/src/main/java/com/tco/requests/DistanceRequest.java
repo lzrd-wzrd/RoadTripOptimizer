@@ -32,7 +32,7 @@ public class DistanceRequest extends Request {
         distances = new Distances();
 
         
-        if (!isValidFormula(formula)) {
+       if (!"haversine".equals(formula) && !"vincenty".equals(formula) && !"cosines".equals(formula)) {
         throw new BadRequestException();
     }
         
