@@ -31,17 +31,29 @@ public class DistanceRequest extends Request {
     public void buildResponse() {
         distances = new Distances();
 
-        
-       if (!"haversine".equals(formula) && !"vincenty".equals(formula) && !"cosines".equals(formula)) {
-        throw new BadRequestException();
-    }
-        
-            
+        //Edge case handling 
+        if (!"haversine".equals(formula) && !"vincenty".equals(formula) && !"cosines".equals(formula)) {
+            throw new BadRequestException();
+        }
+        if (places == null || places.isEmpty()) {
+
+            places = new Places();
+            distances = new Distances();
+            return;
+        }
+
+
+        if (places.size() == 1) {
+
+            distances.add(0 L);
+            return;
+        }
+
 
         log.trace("buildResponse -> {}", this);
     }
 
-   
+
 
     // Getters and setters for testing purposes
     public Places getPlaces() {
