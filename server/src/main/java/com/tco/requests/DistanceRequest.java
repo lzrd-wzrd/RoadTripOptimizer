@@ -45,7 +45,7 @@ public class DistanceRequest extends Request {
 
         if (places.size() == 1) {
 
-            distances.add(0 L);
+            distances.add(0L);
             return;
         }
 
