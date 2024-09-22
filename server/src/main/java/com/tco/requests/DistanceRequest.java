@@ -26,7 +26,7 @@ public class DistanceRequest extends Request {
     private Distances distances;
 
     @Override
-    public void buildResponse() {
+    public void buildResponse() throws BadRequestException {
         distances = new Distances();
 
         //Edge case handling 
