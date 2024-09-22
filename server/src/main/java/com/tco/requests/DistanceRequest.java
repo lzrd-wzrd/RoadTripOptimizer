@@ -32,6 +32,10 @@ public class DistanceRequest extends Request {
         distances = new Distances();
 
         
+        if (!isValidFormula(formula)) {
+        throw new BadRequestException();
+    }
+        
             
 
         log.trace("buildResponse -> {}", this);
