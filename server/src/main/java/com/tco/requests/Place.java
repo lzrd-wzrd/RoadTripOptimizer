@@ -10,6 +10,9 @@ public class Place extends HashMap<String, String> implements GeographicCoordina
     public Place(Double latitude, Double longitude) {
         this.latitude = latitude;
         this.longitude = longitude;
+
+        this.put("latitude", String.valueOf(latitude));
+        this.put("longitude", String.valueOf(longitude));
     }
 
     @Override
