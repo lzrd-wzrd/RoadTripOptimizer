@@ -12,6 +12,7 @@ import com.tco.requests.Places;
 import com.tco.requests.Request;
 import com.tco.misc.BadRequestException;
 
+import com.tco.misc.DistanceCalculator;
 import com.tco.misc.CosinesCalculator;
 import com.tco.misc.HaversineCalculator;
 import com.tco.misc.VincentyCalculator;
@@ -29,29 +30,60 @@ public class DistanceRequest extends Request {
     public void buildResponse() throws BadRequestException {
         distances = new Distances();
 
-        //Edge case handling 
-        if (!"haversine".equals(formula) && !"vincenty".equals(formula) && !"cosines".equals(formula)) {
-            throw new BadRequestException();
-        }
         if (places == null || places.isEmpty()) {
-
             places = new Places();
             distances = new Distances();
             return;
         }
-
-
         if (places.size() == 1) {
-
             distances.add(0L);
             return;
         }
+        DistanceCalculator calc = null;
 
+        // If formula is null, default to "vincenty"
+        if (formula == null) {
+            formula = "vincenty";
+        }
+
+        switch (formula) {
+            case "haversine":
+                calc = new HaversineCalculator(earthRadius);
+                break;
+            case "vincenty":
+                calc = new VincentyCalculator(earthRadius);
+                break;
+            case "cosines":
+                calc = new CosinesCalculator(earthRadius);
+                break;
+            default:
+                throw new BadRequestException();
+        }
+        for (int i = 0; i < places.size(); i++) {
+            Object fromPlaceObj = places.get(i);
+            Object toPlaceObj = places.get((i + 1) % places.size());
+
+            // Check if the objects are of type LinkedTreeMap and convert them to Place
+            Place fromPlace = convertToPlace(fromPlaceObj);
+            Place toPlace = convertToPlace(toPlaceObj);
+
+            long distance = calc.between(fromPlace, toPlace, earthRadius);
+            distances.add(Long.valueOf(distance));
+        }
 
         log.trace("buildResponse -> {}", this);
     }
-
-
+    private Place convertToPlace(Object placeObj) {
+        if (placeObj instanceof Place) {
+            return (Place) placeObj;
+        } else if (placeObj instanceof Map) {
+            Map<?, ?> map = (Map<?, ?>) placeObj;
+            Double latitude = Double.valueOf(map.get("latitude").toString());
+            Double longitude = Double.valueOf(map.get("longitude").toString());
+            return new Place(latitude, longitude);
+        }
+        return null;
+    }
 
     // Getters and setters for testing purposes
     public Places getPlaces() {
