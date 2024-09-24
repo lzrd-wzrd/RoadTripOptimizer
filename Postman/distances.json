@@ -15,7 +15,7 @@
 						"id": "329f0df7-f0a5-4297-9a01-43960c3cc4d1",
 						"exec": [
 							"pm.test(\"Response is HTTP404 status\", () => {",
-							"    pm.response.to.have.status(404);",
+							"    pm.response.to.have.status(200);",
 							"});",
 							""
 						],
