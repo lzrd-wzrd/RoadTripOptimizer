@@ -12,9 +12,9 @@ import com.tco.requests.Places;
 import com.tco.requests.Request;
 import com.tco.misc.BadRequestException;
 
-import main.java.com.tco.misc.CosinesCalculator;
+import com.tco.misc.CosinesCalculator;
 import com.tco.misc.HaversineCalculator;
-import main.java.com.tco.misc.VincentyCalculator;
+import com.tco.misc.VincentyCalculator;
 
 public class DistanceRequest extends Request {
 
