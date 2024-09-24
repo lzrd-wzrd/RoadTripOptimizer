@@ -1,4 +1,4 @@
-package main.java.com.tco.requests;
+package com.tco.requests;
 
 import java.io.IOException;
 import java.util.Map;

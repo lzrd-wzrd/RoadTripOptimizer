@@ -4,6 +4,7 @@ import com.tco.misc.BadRequestException;
 import com.tco.misc.JSONValidator;
 import com.tco.requests.ConfigRequest;
 import com.tco.requests.Request;
+import com.tco.requests.DistanceRequest;
 
 import java.io.IOException;
 import java.lang.reflect.Type;
@@ -36,6 +37,7 @@ public final class MicroServer {
         path("/api", () -> {
             before("/*", (req, res) -> logRequest(req));
             post("/config", (req, res) -> processHttpRequest(req, res, ConfigRequest.class));
+            post("/distances", (req, res) -> processHttpRequest(req, res, DistanceRequest.class));
 
         });
     }
