@@ -1,4 +1,4 @@
-package main.java.com.tco.misc; // Ensuring the package matches the import in DistanceRequest
+package com.tco.misc; // Ensuring the package matches the import in DistanceRequest
 
 import com.tco.misc.DistanceCalculator;
 import com.tco.misc.GeographicCoordinate;
