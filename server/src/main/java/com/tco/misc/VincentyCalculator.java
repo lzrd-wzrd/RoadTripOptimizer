@@ -35,6 +35,6 @@ public class VincentyCalculator implements DistanceCalculator {
         double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 
         // Return distance in meters, rounded to the nearest whole number
-        return Math.round(radius * c);
+        return (long) Math.floor(radius * c);
     }
 }
