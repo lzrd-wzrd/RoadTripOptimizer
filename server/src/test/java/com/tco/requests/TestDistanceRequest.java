@@ -85,4 +85,40 @@ public class TestDistanceRequest {
         Distances distances = distanceRequest.getDistances();
         assertEquals(0, distances.size());  
     }
+    @Test
+    @DisplayName("mckone52: Distances calculated correctly using haversine formula")
+    public void validPlacesAndHaversineFormula() throws BadRequestException {
+        distanceRequest.setPlaces(places);
+        distanceRequest.setFormula("haversine");
+        distanceRequest.buildResponse();
+
+        Distances distances = distanceRequest.getDistances();
+        assertTrue(distances.get(0) > 0);  
+}
+
+    @Test
+    @DisplayName("mckone52: Distances calculated correctly using cosines formula")
+    public void validPlacesAndCosinesFormula() throws BadRequestException {
+        distanceRequest.setPlaces(places);
+        distanceRequest.setFormula("cosines");
+        distanceRequest.buildResponse();
+
+        Distances distances = distanceRequest.getDistances();
+        assertTrue(distances.get(0) > 0);  
+}
+    @Test
+    @DisplayName("mckone52: Handles multiple places correctly")
+    public void multiplePlaces() throws BadRequestException {
+        places.clear();
+        places.add(new Place(40.7128, -74.0060));  
+        places.add(new Place(34.0522, -118.2437));
+        places.add(new Place(51.5074, -0.1278));   
+        distanceRequest.setPlaces(places);
+        distanceRequest.setFormula("vincenty");
+        distanceRequest.buildResponse();
+
+        Distances distances = distanceRequest.getDistances();
+        assertEquals(places.size(), distances.size()); 
+        assertTrue(distances.get(0) > 0);  
+}
 }
