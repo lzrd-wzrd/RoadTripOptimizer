@@ -30,7 +30,7 @@ public class DistanceRequest extends Request {
     public void buildResponse() throws BadRequestException {
         distances = new Distances();
 
-        if (places == null || places.isEmpty()) {
+        if (!isValidPlaces()) {
             places = new Places();
             distances = new Distances();
             return;
@@ -39,40 +39,13 @@ public class DistanceRequest extends Request {
             distances.add(0L);
             return;
         }
-        DistanceCalculator calc = null;
 
-        // If formula is null, default to "vincenty"
-        if (formula == null) {
-            formula = "vincenty";
-        }
-
-        switch (formula) {
-            case "haversine":
-                calc = new HaversineCalculator(earthRadius);
-                break;
-            case "vincenty":
-                calc = new VincentyCalculator(earthRadius);
-                break;
-            case "cosines":
-                calc = new CosinesCalculator(earthRadius);
-                break;
-            default:
-                throw new BadRequestException();
-        }
-        for (int i = 0; i < places.size(); i++) {
-            Object fromPlaceObj = places.get(i);
-            Object toPlaceObj = places.get((i + 1) % places.size());
-
-            // Check if the objects are of type LinkedTreeMap and convert them to Place
-            Place fromPlace = convertToPlace(fromPlaceObj);
-            Place toPlace = convertToPlace(toPlaceObj);
-
-            long distance = calc.between(fromPlace, toPlace, earthRadius);
-            distances.add(Long.valueOf(distance));
-        }
+        DistanceCalculator calc = getDistanceCalculator(formula != null ? formula : "vincenty");
+        calculateDistances(calc);
 
         log.trace("buildResponse -> {}", this);
     }
+
     private Place convertToPlace(Object placeObj) {
         if (placeObj instanceof Place) {
             return (Place) placeObj;
@@ -83,6 +56,33 @@ public class DistanceRequest extends Request {
             return new Place(latitude, longitude);
         }
         return null;
+    }
+
+    private DistanceCalculator getDistanceCalculator(String formula) throws BadRequestException {
+        switch (formula) {
+            case "haversine":
+                return new HaversineCalculator(earthRadius);
+            case "vincenty":
+                return new VincentyCalculator(earthRadius);
+            case "cosines":
+                return new CosinesCalculator(earthRadius);
+            default:
+                throw new BadRequestException();
+        }
+    }
+
+    private boolean isValidPlaces() {
+        return places != null && !places.isEmpty();
+    }
+
+    private void calculateDistances(DistanceCalculator calc) {
+        for (int i = 0; i < places.size(); i++) {
+            Place fromPlace = convertToPlace(places.get(i));
+            Place toPlace = convertToPlace(places.get((i + 1) % places.size()));
+
+            long distance = calc.between(fromPlace, toPlace, earthRadius);
+            distances.add(Long.valueOf(distance));
+        }
     }
 
     // Getters and setters for testing purposes
