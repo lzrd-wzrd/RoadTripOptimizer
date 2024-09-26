@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "e988b4e3-2571-43cd-977d-11b6401e3b2e",
+		"_postman_id": "53713eab-9dc9-4660-bae4-a2458bb7bf93",
 		"name": "config",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "25883428-e988b4e3-2571-43cd-977d-11b6401e3b2e"
+		"_uid": "38359908-53713eab-9dc9-4660-bae4-a2458bb7bf93"
 	},
 	"item": [
 		{
@@ -12,7 +12,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "37e94052-7478-42fa-ae5b-abce4a7638fb",
+						"id": "d67755c4-bd80-4eb6-8833-f626ddb0c874",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {",
 							"    pm.response.to.have.status(200);",
@@ -29,7 +29,7 @@
 					}
 				}
 			],
-			"id": "0090a80b-d7a0-48a9-875d-3322ecc0d216",
+			"id": "6fa5ae6c-88d0-4d87-8eaf-4305f632004c",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},

@@ -1,9 +1,9 @@
 {
 	"info": {
-		"_postman_id": "00efa271-9b0c-479e-9778-255c2c4b4b8f",
+		"_postman_id": "4baf72bb-1a6e-485e-8f1e-7308ad8533a0",
 		"name": "find",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_uid": "25276659-00efa271-9b0c-479e-9778-255c2c4b4b8f"
+		"_uid": "38359908-4baf72bb-1a6e-485e-8f1e-7308ad8533a0"
 	},
 	"item": [
 		{
@@ -12,7 +12,7 @@
 				{
 					"listen": "test",
 					"script": {
-						"id": "2233204a-e3f1-4c6e-a0ea-9b12c870b233",
+						"id": "d5d4bb61-399a-40de-8db1-693bc1931d39",
 						"exec": [
 							"pm.test(\"Response is HTTP404 status\", () => {",
 							"    pm.response.to.have.status(404);",
@@ -23,7 +23,7 @@
 					}
 				}
 			],
-			"id": "13cb2b70-c74c-4966-8707-07b82992585f",
+			"id": "fce1ef26-2fdd-4390-989b-63bc875aaf9b",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
