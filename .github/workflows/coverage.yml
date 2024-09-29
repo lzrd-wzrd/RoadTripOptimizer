@@ -16,7 +16,21 @@ jobs:
         node-version: [18.x]
 
     steps:
+    - name: Prepare for checkout # Avoids broken submodule self-hosted runner bug on checkout v2
+      run: |
+        git checkout -f $(git -c user.name="CS314 Runner" -c user.email="cs314@colostate.edu" commit-tree $(git hash-object -t tree /dev/null) < /dev/null) || :
+
     - uses: actions/checkout@v2
+
+    - name: Prevent submodules from being added
+      run: |
+        echo "Submodules are not allowed in this repository. If a failure occurs on this step, please remove the submodule."
+        substatus=$(git submodule status)
+        if [[ $substatus != "" ]]; then
+          printf "Submodule status: $substatus\n"
+          exit 1
+        fi
+
     - run: verify_workflows
 
     - name: Set up node.js (${{ matrix.node-version }})
@@ -63,4 +77,3 @@ jobs:
         ./cc-test-reporter format-coverage -t clover target/coverage/client/clover.xml --output "codeclimate.js.json"
         ./cc-test-reporter sum-coverage --output "codeclimate.combined.json" codeclimate.*.json
         ./cc-test-reporter upload-coverage --input "codeclimate.combined.json"
-
