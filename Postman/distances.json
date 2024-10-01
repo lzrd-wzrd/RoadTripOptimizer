@@ -53,7 +53,7 @@
 			"response": []
 		},
 		{
-			"name": "basic_haversine",
+			"name": "nolschro: basic_haversine",
 			"event": [
 				{
 					"listen": "test",
@@ -123,7 +123,7 @@
 			"response": []
 		},
 		{
-			"name": "basic_cosine",
+			"name": "nolschro: basic_cosine",
 			"event": [
 				{
 					"listen": "test",
@@ -197,7 +197,7 @@
 			"response": []
 		},
 		{
-			"name": "basic_vinecty",
+			"name": "nolschro: basic_vincenty",
 			"event": [
 				{
 					"listen": "test",
