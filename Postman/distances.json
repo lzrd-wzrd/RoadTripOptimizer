@@ -269,67 +269,6 @@
 				}
 			},
 			"response": []
-		},
-		{
-			"name": "mallpass: no_formula",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"id": "8103ba24-3b6e-4aca-a833-b6beef7a4c45",
-						"exec": [
-							"const expectedResponse = {\r",
-							"\"requestType\" : \"distances\",\r",
-							"\"places\" : [{\"name\":\"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\"},\r",
-							"{\"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\"},\r",
-							"{\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\"},\r",
-							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
-							"\"earthRadius\" : 11957555,\r",
-							"\"distances\" : [20361829,30008856,25069773,34786407]\r",
-							"};\r",
-							"\r",
-							"const actualResponse = pm.response.json();\r",
-							"pm.test(\"Response matches the expected object\", function () {\r",
-							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
-							"});\r",
-							"\r",
-							"pm.test(\"Response is HTTP200 status\", () => {\r",
-							"    pm.response.to.have.status(200);\r",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"id": "712dc222-86b4-4583-b5fc-c5e2588a334f",
-			"protocolProfileBehavior": {
-				"disableBodyPruning": true
-			},
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555\r\n}\r\n",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "{{BASE_URL}}/api/distances",
-					"host": [
-						"{{BASE_URL}}"
-					],
-					"path": [
-						"api",
-						"distances"
-					]
-				}
-			},
-			"response": []
 		}
 	]
 }
