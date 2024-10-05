@@ -332,7 +332,7 @@
 			"response": []
 		},
 		{
-			"name": "interop_test_ma",
+			"name": "mallpass: interop_test",
 			"event": [
 				{
 					"listen": "test",
