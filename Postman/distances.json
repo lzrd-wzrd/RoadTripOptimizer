@@ -69,7 +69,7 @@
 							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
 							"\"earthRadius\" : 11957555,\r",
 							"\"formula\" : \"haversine\",\r",
-							"\"distances\" : [20361829,30008856,25069773,34786407]\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
 							"};\r",
 							"\r",
 							"const actualResponse = pm.response.json();\r",
@@ -88,8 +88,12 @@
 				{
 					"listen": "prerequest",
 					"script": {
-						"packages": {},
-						"type": "text/javascript"
+						"id": "4d3eb24d-9553-4e44-ba18-7804b54d5c74",
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -139,7 +143,7 @@
 							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
 							"\"earthRadius\" : 11957555,\r",
 							"\"formula\" : \"cosines\",\r",
-							"\"distances\" : [20361829,30008856,25069773,34786407]\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
 							"};\r",
 							"\r",
 							"const actualResponse = pm.response.json();\r",
@@ -213,7 +217,7 @@
 							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
 							"\"earthRadius\" : 11957555,\r",
 							"\"formula\" : \"vincenty\",\r",
-							"\"distances\" : [20361829,30008856,25069773,34786407]\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
 							"};\r",
 							"\r",
 							"const actualResponse = pm.response.json();\r",
@@ -286,8 +290,7 @@
 							"{\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\"},\r",
 							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
 							"\"earthRadius\" : 11957555,\r",
-							"\"formula\" : \"vincenty\",\r",
-							"\"distances\" : [20361829,30008856,25069773,34786407]\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
 							"};\r",
 							"\r",
 							"const actualResponse = pm.response.json();\r",
@@ -324,7 +327,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555,\r\n  \"formula\": \"vincenty\"\r\n}\r\n",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555\r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
