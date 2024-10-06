@@ -198,7 +198,7 @@
 			"response": []
 		},
 		{
-			"name": "basic_vinecty",
+			"name": "basic_vincenty",
 			"event": [
 				{
 					"listen": "test",
