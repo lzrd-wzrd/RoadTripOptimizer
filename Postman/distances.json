@@ -51,6 +51,37 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "issue1-interop",
+			"id": "7990f79c-9eca-4a13-84eb-5f67c9fe4c09",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"distances\",\r\n    \"places\": [\r\n        {\"name\": \"Null Island North East\", \"latitude\": \"0\",\"longitude\": \"0\"},\r\n        {\"name\": \"Null Island Antipode East\", \"latitude\": \"0\", \"longitude\": \"180\"},\r\n        {\"name\": \"Null Island Antipode West\", \"latitude\": \"-0\", \"longitude\": \"-180\"},\r\n        {\"name\": \"Null Island South West\", \"latitude\": \"-0\", \"longitude\": \"-0\"}\r\n    ],\r\n    \"earthRadius\": 10000,\r\n    \"formula\": \"haversine\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
