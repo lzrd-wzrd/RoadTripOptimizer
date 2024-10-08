@@ -39,5 +39,19 @@ public class TestCosinesCalculator {
     public void testDistanceToOrigin() {
         assertEquals(0L, cosines.between(origin, origin, small));
         assertEquals(0L, cosines.between(origin, origin, big));
-    }    
+    }
+
+    @Test
+    @DisplayName("mckone52: ensure rounding is correct")
+    public void testRoundingInCosineCalculator(){
+        double earthRadius = 6371.0;
+        DistanceCalculator calculator = new CosinesCalculator(earthRadius);
+        GeographicCoordinate denver = new Geo(39.7392, -104.9903);
+        GeographicCoordinate boulder = new Geo(40.0150, -105.2705);
+        long calculatedDistance = calculator.between(denver,boulder,earthRadius);
+        long expectedDistance = 39;
+        assertEquals(expectedDistance, calculatedDistance, "rounded distance calculation is incorrect");
+
+    }
+
 }
