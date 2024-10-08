@@ -39,7 +39,19 @@ public class TestHaversineCalculator {
     public void testDistanceToOrigin() {
         assertEquals(0L, haversine.between(origin, origin, small));
         assertEquals(0L, haversine.between(origin, origin, big));
-    }    
+    }
+    
+    @Test
+    @DisplayName("mckone52: ensure the rounding is correct after calculations")
+    public void testRoundingInHaversineCalculation() {
+        double earthRadius = 6371.0;
+        DistanceCalculator calculator = new HaversineCalculator(earthRadius);
+        GeographicCoordinate denver = new Geo(39.7392, -104.9903);
+        GeographicCoordinate boulder = new Geo(40.0150, -105.2705);
+        long calculatedDistance = calculator.between(denver, boulder, earthRadius);
+        long expectedDistance = 39;
+        assertEquals(expectedDistance, calculatedDistance, "The rounded distance calculation is incorrect.");
+    }
 }
 
 
