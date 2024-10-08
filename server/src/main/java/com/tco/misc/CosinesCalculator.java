@@ -20,6 +20,6 @@ public class CosinesCalculator implements DistanceCalculator {
         double cosValue = Math.sin(lat1) * Math.sin(lat2) + Math.cos(lat1) * Math.cos(lat2) * Math.cos(lon1 - lon2);
         double centralAngle = Math.acos(cosValue);
 
-        return (long) (earthRadius * centralAngle);
+        return (long) Math.round(earthRadius * centralAngle);
     }
 }
