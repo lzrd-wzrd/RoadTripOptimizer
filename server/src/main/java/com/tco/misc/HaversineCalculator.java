@@ -20,6 +20,6 @@ public class HaversineCalculator implements DistanceCalculator {
         double dLon = lon2 - lon1;
         double haversineValue = Math.sin(dLat/2) * Math.sin(dLat/2) + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon/2) * Math.sin(dLon/2);
         double centralAngle = 2 * Math.atan2(Math.sqrt(haversineValue), Math.sqrt(1-haversineValue));
-        return (long) (earthRadius * centralAngle);
+        return (long) Math.round(earthRadius * centralAngle);
     }
 }
