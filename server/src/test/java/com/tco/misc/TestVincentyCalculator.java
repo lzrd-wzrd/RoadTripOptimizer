@@ -52,4 +52,21 @@ public class TestVincentyCalculator {
         assertEquals(0L, calculatorBig.between(e180, w180, big));
         assertEquals(0L, calculatorSmall.between(e180, w180, small));
     }
+    @Test
+    @DisplayName("mckone52: Antipodal points should return half of Earth's circumference")
+    public void testAntipodalPoints(){
+        double expectedDistance = Math.PI * big; 
+        assertEquals(Math.round(expectedDistance), calculatorBig.between(origin, e180, big));
+
+    }
+    @Test
+    @DisplayName("mckone52: New York to Paris distance")
+    public void testNewYorkToParis(){
+        double realisticEarthRadius = 6371.0;
+        VincentyCalculator calculatorRealistic = new VincentyCalculator(realisticEarthRadius);
+        Geo newYork = new Geo(40.7128, -74.0060);
+        Geo paris = new Geo(48.8566, 2.3522);
+        long expectedDistance = 5837L;
+        assertEquals(expectedDistance, calculatorRealistic.between(newYork, paris, realisticEarthRadius));
+}
 }
