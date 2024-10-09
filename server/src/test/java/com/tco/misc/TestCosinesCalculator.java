@@ -54,4 +54,16 @@ public class TestCosinesCalculator {
 
     }
 
+    @Test
+        @DisplayName("nolschro: test correct distance calculation")
+        public void testCorrectDistanceInCosineCalculator() {
+            double earthRadius = 6371.0;
+            DistanceCalculator calculator = new CosinesCalculator(earthRadius);
+            GeographicCoordinate losAngeles = new Geo(34.0522, -118.2437);
+            GeographicCoordinate newYork = new Geo(40.7128, -74.0060);
+            double calculatedDistance = calculator.between(losAngeles, newYork, earthRadius);
+            double expectedDistance = 3936.0; // Approximate distance between Los Angeles and New York in kilometers
+            assertEquals(expectedDistance, calculatedDistance, 1.0, "calculated distance is incorrect");
+        }
+
 }
