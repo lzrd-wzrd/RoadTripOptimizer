@@ -52,7 +52,9 @@ public class TestCosinesCalculator {
         long expectedDistance = 39;
         assertEquals(expectedDistance, calculatedDistance, "rounded distance calculation is incorrect");
 
-        @Test
+    }
+
+    @Test
         @DisplayName("nolschro: test correct distance calculation")
         public void testCorrectDistanceInCosineCalculator() {
             double earthRadius = 6371.0;
@@ -63,8 +65,5 @@ public class TestCosinesCalculator {
             double expectedDistance = 3936.0; // Approximate distance between Los Angeles and New York in kilometers
             assertEquals(expectedDistance, calculatedDistance, 1.0, "calculated distance is incorrect");
         }
-        
-
-    }
 
 }
