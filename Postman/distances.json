@@ -14,12 +14,13 @@
 					"script": {
 						"id": "1a31cdf0-2881-4e03-a27c-bbcc5d767890",
 						"exec": [
-							"pm.test(\"Response is HTTP200 status\", () => {",
-							"    pm.response.to.have.status(200);",
+							"pm.test(\"Response is HTTP404 status\", () => {",
+							"    pm.response.to.have.status(404);",
 							"});",
 							""
 						],
-						"type": "text/javascript"
+						"type": "text/javascript",
+						"packages": {}
 					}
 				}
 			],
@@ -64,6 +65,160 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\r\n    \"requestType\": \"distances\",\r\n    \"places\": [\r\n        {\"name\": \"Null Island North East\", \"latitude\": \"0\",\"longitude\": \"0\"},\r\n        {\"name\": \"Null Island Antipode East\", \"latitude\": \"0\", \"longitude\": \"180\"},\r\n        {\"name\": \"Null Island Antipode West\", \"latitude\": \"-0\", \"longitude\": \"-180\"},\r\n        {\"name\": \"Null Island South West\", \"latitude\": \"-0\", \"longitude\": \"-0\"}\r\n    ],\r\n    \"earthRadius\": 10000,\r\n    \"formula\": \"haversine\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "vincenty_to_origin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "36707019-7ab0-43e4-b708-791753da1aac",
+						"exec": [
+							"\r",
+							"const expectedResponse = {\r",
+							" \"requestType\"\t: \"distances\",\r",
+							" \"places\"\t\t:[{\"name\": \"New York, New York, USA\", \"latitude\": \"40.7306\", \"longitude\": \"-73.9352\"},\r",
+							"                   {\"name\": \"La Plata, Argentina\", \"latitude\": \"-34.9203\", \"longitude\": \"-57.9696\"},\r",
+							"                   {\"name\": \"Istanbul, Turkey\", \"latitude\": \"41.0151\", \"longitude\": \"28.9795\"},\r",
+							"                   {\"name\": \"Queensland, New Zealand\", \"latitude\": \"-45.0312\", \"longitude\": \"168.6626\"},\r",
+							"                   {\"name\": \"Daegu, South Korea\", \"latitude\": \"35.8501\", \"longitude\": \"128.5206\"}\r",
+							"                   ],\r",
+							"   \"earthRadius\"\t: 10500,\r",
+							"   \"formula\"\t\t: \"vincenty\",\r",
+							"   \"distances\"\t\t: [14123,20167,30517,5919,15447]\r",
+							"   \r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3ef63539-bcbd-43d2-b9f4-80069f11d2ab",
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "ca9c744c-02e5-4a47-abc9-d396a099d187",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"requestType\"\t: \"distances\",\r\n \"places\"\t\t: [{\"name\": \"New York, New York, USA\", \"latitude\": \"40.7306\", \"longitude\": \"-73.9352\"},\r\n                   {\"name\": \"La Plata, Argentina\", \"latitude\": \"-34.9203\", \"longitude\": \"-57.9696\"},\r\n                   {\"name\": \"Istanbul, Turkey\", \"latitude\": \"41.0151\", \"longitude\": \"28.9795\"},\r\n                   {\"name\": \"Queensland, New Zealand\", \"latitude\": \"-45.0312\", \"longitude\": \"168.6626\"},\r\n                   {\"name\": \"Daegu, South Korea\", \"latitude\": \"35.8501\", \"longitude\": \"128.5206\"}\r\n                   ],\r\n   \"earthRadius\"\t: 10500,\r\n   \"formula\"\t\t: \"vincenty\"\r\n   \r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "vincenty_to_origin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "36707019-7ab0-43e4-b708-791753da1aac",
+						"exec": [
+							"\r",
+							"const expectedResponse = {\r",
+							" \"requestType\"\t: \"distances\",\r",
+							" \"places\"\t\t:[{\"name\": \"New York, New York, USA\", \"latitude\": \"40.7306\", \"longitude\": \"-73.9352\"},\r",
+							"                   {\"name\": \"La Plata, Argentina\", \"latitude\": \"-34.9203\", \"longitude\": \"-57.9696\"},\r",
+							"                   {\"name\": \"Istanbul, Turkey\", \"latitude\": \"41.0151\", \"longitude\": \"28.9795\"},\r",
+							"                   {\"name\": \"Queensland, New Zealand\", \"latitude\": \"-45.0312\", \"longitude\": \"168.6626\"},\r",
+							"                   {\"name\": \"Daegu, South Korea\", \"latitude\": \"35.8501\", \"longitude\": \"128.5206\"}\r",
+							"                   ],\r",
+							"   \"earthRadius\"\t: 10500,\r",
+							"   \"formula\"\t\t: \"vincenty\",\r",
+							"   \"distances\"\t\t: [14123,20167,30517,5919,15447]\r",
+							"   \r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "3ef63539-bcbd-43d2-b9f4-80069f11d2ab",
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "ca9c744c-02e5-4a47-abc9-d396a099d187",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"requestType\"\t: \"distances\",\r\n \"places\"\t\t: [{\"name\": \"New York, New York, USA\", \"latitude\": \"40.7306\", \"longitude\": \"-73.9352\"},\r\n                   {\"name\": \"La Plata, Argentina\", \"latitude\": \"-34.9203\", \"longitude\": \"-57.9696\"},\r\n                   {\"name\": \"Istanbul, Turkey\", \"latitude\": \"41.0151\", \"longitude\": \"28.9795\"},\r\n                   {\"name\": \"Queensland, New Zealand\", \"latitude\": \"-45.0312\", \"longitude\": \"168.6626\"},\r\n                   {\"name\": \"Daegu, South Korea\", \"latitude\": \"35.8501\", \"longitude\": \"128.5206\"}\r\n                   ],\r\n   \"earthRadius\"\t: 10500,\r\n   \"formula\"\t\t: \"vincenty\"\r\n   \r\n}\r\n",
 					"options": {
 						"raw": {
 							"language": "json"
