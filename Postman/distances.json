@@ -279,6 +279,119 @@
 			"response": []
 		},
 		{
+			"name": "c836890699: vincenty_to_origin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6046a418-6580-4800-a918-bc43a674c419",
+						"exec": [
+							"const expectedResponse = {\r",
+							"\"requestType\" : \"distances\",\r",
+							"\"places\" : [{\"name\":\"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\"},\r",
+							"{\"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\"},\r",
+							"{\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\"},\r",
+							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
+							"\"earthRadius\" : 11957555,\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
+							"};\r",
+							"\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "ba7914c1-59c8-4447-97dc-03e2f22d4c81",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "mallpass: interop_test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6046a418-6580-4800-a918-bc43a674c419",
+						"exec": [
+							"pm.test(\"Response is HTTP400 status\", () => {\r",
+							"    pm.response.to.have.status(400);\r",
+							"});\r",
+							"\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "be0e931d-0df3-4eb6-95f1-7c65b0b04fdd",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555,\r\n  \"formula\": \"havercosinenty\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "vincentypm",
 			"event": [
 				{
