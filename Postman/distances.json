@@ -82,6 +82,143 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "vincentypm",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6fb2729b-9e7e-47ed-a138-19d9811ebe33",
+						"exec": [
+							"const expectedResponse = {\r",
+							"\"requestType\" : \"distances\",\r",
+							"\"places\": [\r",
+							"        {\"name\": \"Null Island\", \"latitude\": \"0.0\", \"longitude\": \"0.0\"},\r",
+							"        {\"name\": \"North Pole\", \"latitude\": \"90.0\", \"longitude\": \"0.0\"},\r",
+							"        {\"name\": \"South Pole\", \"latitude\": \"-90.0\", \"longitude\": \"0.0\"},\r",
+							"        {\"name\": \"Pacific Ocean\", \"latitude\": \"-0.0\", \"longitude\": \"180.0\"},\r",
+							"        {\"name\": \"Pacific Ocean\", \"latitude\": \"0.0\", \"longitude\": \"-180.0\"},\r",
+							"        {\"name\": \"Russia\", \"latitude\": \"45.0\", \"longitude\": \"45.0\"},\r",
+							"        {\"name\": \"North Atlantic Ocean\", \"latitude\": \"45.0\", \"longitude\": \"-45.0\"},\r",
+							"        {\"name\": \"South Atlantic Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"-45.0\"},\r",
+							"        {\"name\": \"Indian Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"45.0\"}\r",
+							"    ],\r",
+							"\"earthRadius\": 62707392,\r",
+							"    \"formula\": \"vincenty\",\r",
+							"\"distances\" : [98500541, 197001082, 98500541, 0, 131334055, 65667027, 98500541, 65667027, 65667027]\r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "412a94a5-3028-45db-924d-35ad84463451",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"distances\",\r\n    \"places\": [\r\n        {\"name\": \"Null Island\", \"latitude\": \"0.0\", \"longitude\": \"0.0\"},\r\n        {\"name\": \"North Pole\", \"latitude\": \"90.0\", \"longitude\": \"0.0\"},\r\n        {\"name\": \"South Pole\", \"latitude\": \"-90.0\", \"longitude\": \"0.0\"},\r\n        {\"name\": \"Pacific Ocean\", \"latitude\": \"-0.0\", \"longitude\": \"180.0\"},\r\n        {\"name\": \"Pacific Ocean\", \"latitude\": \"0.0\", \"longitude\": \"-180.0\"},\r\n        {\"name\": \"Russia\", \"latitude\": \"45.0\", \"longitude\": \"45.0\"},\r\n        {\"name\": \"North Atlantic Ocean\", \"latitude\": \"45.0\", \"longitude\": \"-45.0\"},\r\n        {\"name\": \"South Atlantic Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"-45.0\"},\r\n        {\"name\": \"Indian Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"45.0\"}\r\n    ],\r\n    \"earthRadius\": 62707392,\r\n    \"formula\": \"vincenty\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "noformula",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "a8058a74-40d2-4f44-bcb3-909984443f59",
+						"exec": [
+							"const expectedResponse = {\r",
+							"\"requestType\" : \"distances\",\r",
+							"\"places\": [\r",
+							"        {\"name\": \"Null Island\", \"latitude\": \"0.0\", \"longitude\": \"0.0\"},\r",
+							"        {\"name\": \"North Pole\", \"latitude\": \"90.0\", \"longitude\": \"0.0\"},\r",
+							"        {\"name\": \"South Pole\", \"latitude\": \"-90.0\", \"longitude\": \"0.0\"},\r",
+							"        {\"name\": \"Pacific Ocean\", \"latitude\": \"-0.0\", \"longitude\": \"180.0\"},\r",
+							"        {\"name\": \"Pacific Ocean\", \"latitude\": \"0.0\", \"longitude\": \"-180.0\"},\r",
+							"        {\"name\": \"Russia\", \"latitude\": \"45.0\", \"longitude\": \"45.0\"},\r",
+							"        {\"name\": \"North Atlantic Ocean\", \"latitude\": \"45.0\", \"longitude\": \"-45.0\"},\r",
+							"        {\"name\": \"South Atlantic Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"-45.0\"},\r",
+							"        {\"name\": \"Indian Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"45.0\"}\r",
+							"    ],\r",
+							"\"earthRadius\": 62707392,\r",
+							"\"distances\" : [98500541, 197001082, 98500541, 0, 131334055, 65667027, 98500541, 65667027, 65667027]\r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "ee86c73d-9804-42be-869d-daca77722fb0",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"distances\",\r\n    \"places\": [\r\n        {\"name\": \"Null Island\", \"latitude\": \"0.0\", \"longitude\": \"0.0\"},\r\n        {\"name\": \"North Pole\", \"latitude\": \"90.0\", \"longitude\": \"0.0\"},\r\n        {\"name\": \"South Pole\", \"latitude\": \"-90.0\", \"longitude\": \"0.0\"},\r\n        {\"name\": \"Pacific Ocean\", \"latitude\": \"-0.0\", \"longitude\": \"180.0\"},\r\n        {\"name\": \"Pacific Ocean\", \"latitude\": \"0.0\", \"longitude\": \"-180.0\"},\r\n        {\"name\": \"Russia\", \"latitude\": \"45.0\", \"longitude\": \"45.0\"},\r\n        {\"name\": \"North Atlantic Ocean\", \"latitude\": \"45.0\", \"longitude\": \"-45.0\"},\r\n        {\"name\": \"South Atlantic Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"-45.0\"},\r\n        {\"name\": \"Indian Ocean\", \"latitude\": \"-45.0\", \"longitude\": \"45.0\"}\r\n    ],\r\n    \"earthRadius\": 62707392\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
