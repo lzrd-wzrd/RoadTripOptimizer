@@ -84,6 +84,201 @@
 			"response": []
 		},
 		{
+			"name": "nolschro basic haversine",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6046a418-6580-4800-a918-bc43a674c419",
+						"exec": [
+							"const expectedResponse = {\r",
+							"\"requestType\" : \"distances\",\r",
+							"\"places\" : [{\"name\":\"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\"},\r",
+							"{\"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\"},\r",
+							"{\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\"},\r",
+							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
+							"\"earthRadius\" : 11957555,\r",
+							"\"formula\" : \"haversine\",\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
+							"};\r",
+							"\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "e15896b3-aec7-49d6-89b2-d52fe4c6a8a7",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555,\r\n  \"formula\": \"haversine\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "nolschro basic cosine",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6046a418-6580-4800-a918-bc43a674c419",
+						"exec": [
+							"const expectedResponse = {\r",
+							"\"requestType\" : \"distances\",\r",
+							"\"places\" : [{\"name\":\"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\"},\r",
+							"{\"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\"},\r",
+							"{\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\"},\r",
+							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
+							"\"earthRadius\" : 11957555,\r",
+							"\"formula\" : \"cosines\",\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
+							"};\r",
+							"\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "2ad6231b-9fca-4926-b39a-4b1a8338b405",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555,\r\n  \"formula\": \"cosnies\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "nolschro basic vincenty",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "6046a418-6580-4800-a918-bc43a674c419",
+						"exec": [
+							"const expectedResponse = {\r",
+							"\"requestType\" : \"distances\",\r",
+							"\"places\" : [{\"name\":\"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\"},\r",
+							"{\"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\"},\r",
+							"{\"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\"},\r",
+							"{\"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\"}],\r",
+							"\"earthRadius\" : 11957555,\r",
+							"\"formula\" : \"vincenty\",\r",
+							"\"distances\" : [20361830,30008856,25069773,34786408]\r",
+							"};\r",
+							"\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "a00393f5-7767-40b3-8e28-1391732f675c",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Tokyo, Japan\", \"latitude\": \"35.6895\", \"longitude\": \"139.6917\" },\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Sydney, Australia\", \"latitude\": \"-33.8688\", \"longitude\": \"151.2093\" },\r\n    { \"name\": \"São Paulo, Brazil\", \"latitude\": \"-23.5505\", \"longitude\": \"-46.6333\" }\r\n  ],\r\n  \"earthRadius\": 11957555,\r\n  \"formula\": \"vincenty\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "vincentypm",
 			"event": [
 				{
