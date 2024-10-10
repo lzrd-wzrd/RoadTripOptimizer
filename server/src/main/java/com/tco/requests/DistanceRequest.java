@@ -1,6 +1,4 @@
 package com.tco.requests;
-
-import java.io.IOException;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -11,11 +9,8 @@ import com.tco.requests.Places;
 
 import com.tco.requests.Request;
 import com.tco.misc.BadRequestException;
-
 import com.tco.misc.DistanceCalculator;
-import com.tco.misc.CosinesCalculator;
-import com.tco.misc.HaversineCalculator;
-import com.tco.misc.VincentyCalculator;
+import com.tco.misc.CalculatorFactory;
 
 public class DistanceRequest extends Request {
 
@@ -40,7 +35,8 @@ public class DistanceRequest extends Request {
             return;
         }
 
-        DistanceCalculator calc = getDistanceCalculator(formula != null ? formula : "vincenty");
+        CalculatorFactory factory = new CalculatorFactory(earthRadius);
+        DistanceCalculator calc = factory.get(formula != null ? formula : "vincenty");
         calculateDistances(calc);
 
         log.trace("buildResponse -> {}", this);
@@ -56,19 +52,6 @@ public class DistanceRequest extends Request {
             return new Place(latitude, longitude);
         }
         return null;
-    }
-
-    private DistanceCalculator getDistanceCalculator(String formula) throws BadRequestException {
-        switch (formula) {
-            case "haversine":
-                return new HaversineCalculator(earthRadius);
-            case "vincenty":
-                return new VincentyCalculator(earthRadius);
-            case "cosines":
-                return new CosinesCalculator(earthRadius);
-            default:
-                throw new BadRequestException();
-        }
     }
 
     private boolean isValidPlaces() {
