@@ -53,7 +53,7 @@
 			"response": []
 		},
 		{
-			"name": "issue1-interop",
+			"name": "mallpass: issue1-interop",
 			"id": "7990f79c-9eca-4a13-84eb-5f67c9fe4c09",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
@@ -392,7 +392,7 @@
 			"response": []
 		},
 		{
-			"name": "vincentypm",
+			"name": "mallpass: vincentypm",
 			"event": [
 				{
 					"listen": "test",
@@ -461,7 +461,7 @@
 			"response": []
 		},
 		{
-			"name": "noformula",
+			"name": "mallpass: noformula",
 			"event": [
 				{
 					"listen": "test",
