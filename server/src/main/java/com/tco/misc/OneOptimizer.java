@@ -1,3 +1,8 @@
+package com.tco.misc;
+
+import com.tco.requests.Places;  
+import com.tco.requests.Place;   
+
 /**
  * @class OneOptimizer
  * @brief A subclass of `TourConstruction` that will implement a basic optimization strategy.
