@@ -1,5 +1,4 @@
 package com.tco.misc;
-
 import com.tco.requests.Places;  
 import com.tco.requests.Place;   
 
