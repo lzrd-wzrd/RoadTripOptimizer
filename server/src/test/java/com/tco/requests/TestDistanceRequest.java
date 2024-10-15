@@ -121,4 +121,13 @@ public class TestDistanceRequest {
         assertEquals(places.size(), distances.size()); 
         assertTrue(distances.get(0) > 0);  
 }
+@Test
+@DisplayName("mckone52: Handles null places list")
+public void nullPlaces() throws BadRequestException {
+    distanceRequest.setPlaces(null);  
+    distanceRequest.buildResponse();
+
+    Distances distances = distanceRequest.getDistances();
+    assertEquals(0, distances.size());  
+}
 }
