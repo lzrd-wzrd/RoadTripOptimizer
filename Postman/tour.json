@@ -51,6 +51,59 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "nolschro basic tour test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "9cdec6ec-84aa-42a5-9077-d868c2222cf1",
+						"exec": [
+							"pm.test(\"Response has status 200\", function () {",
+							"    pm.response.to.have.status(200);",
+							"});",
+							"",
+							"pm.test(\"Response contains places\", function () {",
+							"    var jsonData = pm.response.json();",
+							"    pm.expect(jsonData.places).to.be.an(\"array\");",
+							"    pm.expect(jsonData.places.length).to.equal(4);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "1de32265-4daa-451a-bb58-566487b4e1c4",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"requestType\": \"tour\",\n    \"places\": [\n        {\"name\": \"Place 1\", \"latitude\": 40.748817, \"longitude\": -73.985428},\n        {\"name\": \"Place 2\", \"latitude\": 34.052235, \"longitude\": -118.243683},\n        {\"name\": \"Place 3\", \"latitude\": 37.774929, \"longitude\": -122.419416},\n        {\"name\": \"Place 4\", \"latitude\": 51.507351, \"longitude\": -0.127758}\n    ],\n    \"earthRadius\": 6371.0,\n    \"formula\": \"haversine\",\n    \"response\": null\n}\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
