@@ -540,10 +540,10 @@
 							"    pm.response.to.have.status(200);\r",
 							"});\r",
 							"\r",
-							"\r",
 							"pm.test(\"Check if distance is within expected range\", function () {\r",
 							"    let jsonData = pm.response.json();\r",
-							"    pm.expect(jsonData.distances[0]).to.be.within(10, 100);  // Adjust the range based on expected results.\r",
+							"    \r",
+							"    pm.expect(jsonData.distances[0]).to.be.within(13589, 13600);\r",
 							"});\r",
 							""
 						],
