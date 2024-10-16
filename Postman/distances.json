@@ -527,6 +527,59 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "kjoshi01: Short_Distance",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "0caaf028-ba40-45d1-a4d0-87d42c705f1b",
+						"exec": [
+							"pm.test(\"Response is HTTP 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Check if distance is within expected range\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    \r",
+							"    pm.expect(jsonData.distances[0]).to.be.within(13589, 13600);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "2876d0df-fc0d-484f-b0b9-0ab2e480d34f",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"distances\",\r\n  \"places\": [\r\n    { \"name\": \"Denver\", \"latitude\": \"39.7392\", \"longitude\": \"-104.9903\" },\r\n    { \"name\": \"Aurora\", \"latitude\": \"39.7294\", \"longitude\": \"-104.8319\" }\r\n  ],\r\n  \"earthRadius\": 6371000,\r\n  \"formula\": \"haversine\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/distances",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"distances"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
