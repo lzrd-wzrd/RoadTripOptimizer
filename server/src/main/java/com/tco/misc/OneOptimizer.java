@@ -18,7 +18,7 @@ public class OneOptimizer extends TourConstruction {
     @Override
     public Places construct(Places places, double radius, String formula, Double response) {
         // Apply a basic optimization strategy here, such as reordering places
-        return places; // Placeholder, needs implementation
+        return super.construct(places, radius, formula, response); // Placeholder, needs implementation
     }
 
     @Override
