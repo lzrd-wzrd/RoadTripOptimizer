@@ -26,4 +26,5 @@ public class OneOptimizer extends TourConstruction {
         // Implement the optimization logic here
         // For example, you could perform a basic 2-opt optimization algorithm
     }
+
 }
