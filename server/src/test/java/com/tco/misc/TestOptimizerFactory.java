@@ -20,4 +20,17 @@ public class TestOptimizerFactory {
         assertTrue(oneOp instanceof OneOptimizer);
         assertTrue(noOp instanceof NoOptimizer);
     }
+
+    @Test
+    @DisplayName("nolschro-Test Boundary Between NoOptimizer and OneOptimizer")
+    public void testBoundaryOptimizerSelection() {
+    OptimizerFactory factory = new OptimizerFactory();
+    
+    TourConstruction oneOp = factory.get(100, 0.7);
+    assertTrue(oneOp instanceof OneOptimizer);
+    
+    TourConstruction noOp = factory.get(101, 0.7);
+    assertTrue(noOp instanceof NoOptimizer);
+}
+
 }
