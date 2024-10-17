@@ -1,0 +1,97 @@
+{
+	"info": {
+		"_postman_id": "b2481bac-c5cc-40b0-b05e-87dbe83281e4",
+		"name": "Tour Benchmarking",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "38359908"
+	},
+	"item": [
+		{
+			"name": "nolschro Benchmarking 7,000 places",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"// Function to generate random latitude and longitude values\r",
+							"function getRandomLatLon() {\r",
+							"    return {\r",
+							"        latitude: (Math.random() * 180 - 90).toFixed(6), // Random latitude between -90 and 90\r",
+							"        longitude: (Math.random() * 360 - 180).toFixed(6) // Random longitude between -180 and 180\r",
+							"    };\r",
+							"}\r",
+							"\r",
+							"// Array to hold the places\r",
+							"let places = [];\r",
+							"\r",
+							"// Loop to generate 7,000 places\r",
+							"for (let i = 1; i <= 7000; i++) {\r",
+							"    let latLon = getRandomLatLon();\r",
+							"    places.push({\r",
+							"        name: `Place ${i}`,\r",
+							"        latitude: parseFloat(latLon.latitude),\r",
+							"        longitude: parseFloat(latLon.longitude)\r",
+							"    });\r",
+							"}\r",
+							"\r",
+							"// Set the dynamically generated places in an environment variable\r",
+							"pm.environment.set(\"places\", JSON.stringify(places));\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {\r",
+							"    pm.response.to.have.status(400);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is logged\", function () {\r",
+							"    console.log(`Response Time: ${pm.response.responseTime} ms`);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 1 second\", function () {\r",
+							"    var responseTime = pm.response.responseTime;\r",
+							"    pm.expect(responseTime).to.be.below(1000); // Optional: Check if response time is below 1 second\r",
+							"    pm.test(`Response Time: ${responseTime} ms`, function () {\r",
+							"        pm.expect(responseTime).to.be.a('number');\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"tour\",\r\n    \"places\": {{places}},\r\n    \"earthRadius\": 6371.0,\r\n    \"formula\": \"haversine\",\r\n    \"response\": null\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
