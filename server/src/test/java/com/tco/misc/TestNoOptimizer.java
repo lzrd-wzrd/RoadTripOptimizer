@@ -34,4 +34,24 @@ public class TestNoOptimizer {
         Places optimizedCities = noOp.construct(cities, earthRadius, formula, response);
         assertEquals(cities, optimizedCities);
     }
+
+    @Test
+    @DisplayName("nolschro Test No Alteration in NoOptimizer")
+    public void testNoAlteration() throws BadRequestException {
+    TourConstruction noOp = new OneOptimizer();
+    Places cities = new Places();
+    Place cityA = new Place(39.0, -104.0);
+    Place cityB = new Place(42.0, -110.0);
+    cities.add(cityA);
+    cities.add(cityB);
+
+    int originalSize = cities.size();
+
+    Places optimizedCities = noOp.construct(cities, 6371.0, null, 0.7);
+
+    assertEquals(originalSize, optimizedCities.size());
+    assertEquals(cityA, optimizedCities.get(0));
+    assertEquals(cityB, optimizedCities.get(1));
+}
+
 }
