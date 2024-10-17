@@ -1,0 +1,37 @@
+package com.tco.misc;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import static org.junit.jupiter.api.Assertions.*;
+
+import com.tco.requests.Places;
+import com.tco.requests.Place;
+import com.tco.misc.TourConstruction;
+import com.tco.misc.OneOptimizer;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import com.tco.misc.BadRequestException;
+
+public class TestNoOptimizer {
+    
+    @Test 
+    @DisplayName("Test Construct Method")
+    public void testConstruct() throws BadRequestException {
+        TourConstruction noOp = new OneOptimizer();
+        Places cities = new Places();
+        double earthRadius = 6371.0;
+        String formula = null;
+        Double response = 0.7;
+        Place cityA = new Place(39.0, -104.0);
+        Place cityB = new Place(42.0, -110.0);
+        Place cityC = new Place(-40.0, -104.0);
+        Place cityD = new Place(5.0, 100.0);
+        cities.add(cityA);
+        cities.add(cityB);
+        cities.add(cityC);
+        cities.add(cityD);
+        Places optimizedCities = noOp.construct(cities, earthRadius, formula, response);
+        assertEquals(cities, optimizedCities);
+    }
+}
