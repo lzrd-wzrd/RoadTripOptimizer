@@ -35,7 +35,7 @@ public class TestCosinesCalculator {
 
 
     @Test 
-    @DisplayName("Test Cosines Origin Output")
+    @DisplayName("c836890699: Test Cosines Origin Output")
     public void testDistanceToOrigin() {
         assertEquals(0L, cosines.between(origin, origin, small));
         assertEquals(0L, cosines.between(origin, origin, big));
