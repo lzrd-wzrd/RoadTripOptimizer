@@ -39,7 +39,8 @@ import com.tco.misc.BadRequestException;
         int N = places.size();
         long[][] distances = new long[N][N];
     
-        
+       if(N == 0){return places;}
+     
         CalculatorFactory calculatorFactory = new CalculatorFactory(radius);
         DistanceCalculator calculator;
     
