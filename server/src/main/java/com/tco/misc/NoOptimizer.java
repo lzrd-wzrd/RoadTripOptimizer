@@ -2,6 +2,7 @@ package com.tco.misc;
 
 import com.tco.misc.TourConstruction;
 import com.tco.requests.Places;
+import com.tco.misc.BadRequestException;
 
 /**
  * @class NoOptimizer
@@ -20,7 +21,7 @@ import com.tco.requests.Places;
 
 public class NoOptimizer extends TourConstruction {
     @Override
-     public Places construct(Places places, double radius, String formula, Double response){
+     public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException{
         return places;
     }
     @Override
