@@ -20,4 +20,7 @@ public class TestOptimizerFactory {
         assertTrue(oneOp instanceof OneOptimizer);
         assertTrue(noOp instanceof NoOptimizer);
     }
+
+    
+
 }

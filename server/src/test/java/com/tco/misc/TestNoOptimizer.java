@@ -36,7 +36,7 @@ public class TestNoOptimizer {
     }
 
     @Test
-    @DisplayName("nolschro Test No Alteration in NoOptimizer")
+    @DisplayName("nolschro-Test No Alteration in NoOptimizer")
     public void testNoAlteration() throws BadRequestException {
     TourConstruction noOp = new OneOptimizer();
     Places cities = new Places();
