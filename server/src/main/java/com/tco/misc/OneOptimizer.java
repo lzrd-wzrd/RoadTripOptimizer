@@ -1,4 +1,5 @@
 package com.tco.misc;
+
 import com.tco.requests.Places;  
 import com.tco.requests.Place;   
 import com.tco.misc.BadRequestException;
@@ -17,15 +18,15 @@ import com.tco.misc.BadRequestException;
 public class OneOptimizer extends TourConstruction {
 
     @Override
-    public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException {
-        // Apply a basic optimization strategy here, such as reordering places
-        return super.construct(places, radius, formula, response); // Placeholder, needs implementation
+    public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException{
+        Places optimizedPlaces = super.construct(places, radius, formula, response);
+        return optimizedPlaces;
+
     }
 
     @Override
     public void improve() {
-        // Implement the optimization logic here
-        // For example, you could perform a basic 2-opt optimization algorithm
+
     }
 
 }
