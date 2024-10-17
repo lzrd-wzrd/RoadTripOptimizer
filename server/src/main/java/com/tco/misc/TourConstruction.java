@@ -46,13 +46,13 @@ import com.tco.misc.BadRequestException;
     
        
         if (formula == null || formula.isEmpty()) {
-            calculator = new VincentyCalculator(radius);
+            calculator = calculatorFactory.get("vincenty");
         } else if (formula.equals("haversine")) {
-            calculator = new HaversineCalculator(radius);
+            calculator = calculatorFactory.get("haversine");
         } else if (formula.equals("cosines")) {
-            calculator = new CosinesCalculator(radius);
+            calculator = calculatorFactory.get("cosines");
         } else if (formula.equals("vincenty")) {
-            calculator = new VincentyCalculator(radius);
+            calculator = calculatorFactory.get("vincenty");
         } else {
             throw new BadRequestException(); 
         }

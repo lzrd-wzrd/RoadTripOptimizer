@@ -18,7 +18,7 @@ import com.tco.misc.BadRequestException;
 public class OneOptimizer extends TourConstruction {
 
     @Override
-    public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException{
+    public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException {
         Places optimizedPlaces = super.construct(places, radius, formula, response);
         return optimizedPlaces;
 
