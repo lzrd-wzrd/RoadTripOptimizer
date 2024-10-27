@@ -100,11 +100,13 @@
 		},
 		{
 			"name": "mckone52: check empty tour",
+			"name": "c836890699: tour_two_places",
 			"event": [
 				{
 					"listen": "test",
 					"script": {
 						"id": "c57b571c-66da-43b1-aa8a-e0da8d1831fd",
+						"id": "829917cf-efee-4de6-9793-795db278efc9",
 						"exec": [
 							"pm.test(\"Response is HTTP200 status\", () => {\r",
 							"    pm.response.to.have.status(200);\r",
@@ -113,6 +115,231 @@
 							"pm.test(\"Response body is not empty\", () => {\r",
 							"    const responseBody = pm.response.text();\r",
 							"    pm.expect(responseBody).to.not.be.oneOf([{}, null, \"\"]);\r",
+							"const expectedResponse = {\r",
+							"    \"places\": [\r",
+							"        {\"name\": \"Anderby Brewing\", \"municipality\": \"Abbeville\", \"region\": \"Alabama\", \"country\": \"United States\", \"latitude\": \"33.967365\", \"longitude\": \"-84.216921\", \"altitude\": \"1094\"}\r",
+							"        ,{\"name\": \"260 Brewery & Distillery\", \"municipality\": \"Heber\", \"region\": \"Arizona\", \"country\": \"United States\", \"latitude\": \"34.3901635\", \"longitude\": \"-110.5384288\", \"altitude\": \"6607\"}\r",
+							"    ],\r",
+							"    \"requestType\": \"tour\",\r",
+							"    \"earthRadius\": 10500,\r",
+							"    \"response\": 0.1,\r",
+							"  }\r",
+							"\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "b390cd6d-bf29-4257-84fd-f43d75ebcfa9",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"tour\",\r\n    \"earthRadius\": 10500,\r\n    \"response\": 0.1,\r\n    \"places\": [\r\n        {\"name\": \"Anderby Brewing\", \"municipality\": \"Abbeville\", \"region\": \"Alabama\", \"country\": \"United States\", \"latitude\": \"33.967365\", \"longitude\": \"-84.216921\", \"altitude\": \"1094\"}\r\n        ,{\"name\": \"260 Brewery & Distillery\", \"municipality\": \"Heber\", \"region\": \"Arizona\", \"country\": \"United States\", \"latitude\": \"34.3901635\", \"longitude\": \"-110.5384288\", \"altitude\": \"6607\"}\r\n    ]\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "mallpass: tour_one_place",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "adc8f246-b562-4807-933f-db81a158a365",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const expectedResponse = {\r",
+							"    \"places\": [{\"name\": \"Goldwater Brewing Co.\", \"municipality\": \"Scottsdale\", \"region\": \"Arizona\", \"country\": \"USA\", \"latitude\": \"33.489798\", \"longitude\": \"-111.926375\"}],\r",
+							"    \"requestType\": \"tour\",\r",
+							"    \"earthRadius\": 9999999.0,\r",
+							"    \"response\": 0.4,\r",
+							"  }\r",
+							"\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "bd38035a-e9cd-4282-8689-20474c3ff018",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\"    : \"tour\",\r\n  \"earthRadius\"    : 9999999.0,\r\n  \"response\"       : 0.4,\r\n  \"places\"         : [{\"name\": \"Goldwater Brewing Co.\", \"municipality\": \"Scottsdale\", \"region\": \"Arizona\", \"country\": \"USA\", \"latitude\": \"33.489798\", \"longitude\": \"-111.926375\"}]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "mallpass: tour square",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "21b765ea-6a8d-4c77-8dce-48aab65c0c77",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const expectedResponse1 = {\r",
+							"    \"places\": [\r",
+							"        {\r",
+							"            \"name\": \"540 South Taft Hill Road\",\r",
+							"            \"latitude\": \"40.5800977149077\",\r",
+							"            \"longitude\": \"-105.11495590209961\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80521\",\r",
+							"            \"defaultDisplayName\": \"540 South Taft Hill Road\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"name\": \"1960 Kingsborough Drive\",\r",
+							"            \"latitude\": \"40.56315327482735\",\r",
+							"            \"longitude\": \"-105.11272430419923\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80526\",\r",
+							"            \"defaultDisplayName\": \"1960 Kingsborough Drive\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"name\": \"748 Cherokee Drive\",\r",
+							"            \"latitude\": \"40.56328363304969\",\r",
+							"            \"longitude\": \"-105.06242752075197\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80525\",\r",
+							"            \"defaultDisplayName\": \"748 Cherokee Drive\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"name\": \"635 Stover Street\",\r",
+							"            \"latitude\": \"40.57853379250181\",\r",
+							"            \"longitude\": \"-105.0670623779297\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80524\",\r",
+							"            \"defaultDisplayName\": \"635 Stover Street\"\r",
+							"        }\r",
+							"    ],\r",
+							"    \"earthRadius\": 9999999.0,\r",
+							"    \"response\": 0.4,\r",
+							"    \"requestType\": \"tour\"\r",
+							"};\r",
+							"\r",
+							"const expectedResponse2 = {\r",
+							"    \"places\": [\r",
+							"        {\r",
+							"            \"name\": \"540 South Taft Hill Road\",\r",
+							"            \"latitude\": \"40.5800977149077\",\r",
+							"            \"longitude\": \"-105.11495590209961\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80521\",\r",
+							"            \"defaultDisplayName\": \"540 South Taft Hill Road\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"name\": \"748 Cherokee Drive\",\r",
+							"            \"latitude\": \"40.56328363304969\",\r",
+							"            \"longitude\": \"-105.06242752075197\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80525\",\r",
+							"            \"defaultDisplayName\": \"748 Cherokee Drive\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"name\": \"1960 Kingsborough Drive\",\r",
+							"            \"latitude\": \"40.56315327482735\",\r",
+							"            \"longitude\": \"-105.11272430419923\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80526\",\r",
+							"            \"defaultDisplayName\": \"1960 Kingsborough Drive\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"name\": \"635 Stover Street\",\r",
+							"            \"latitude\": \"40.57853379250181\",\r",
+							"            \"longitude\": \"-105.0670623779297\",\r",
+							"            \"municipality\": \"Fort Collins\",\r",
+							"            \"region\": \"Colorado\",\r",
+							"            \"country\": \"United States\",\r",
+							"            \"postcode\": \"80524\",\r",
+							"            \"defaultDisplayName\": \"635 Stover Street\"\r",
+							"        }\r",
+							"    ],\r",
+							"    \"earthRadius\": 9999999.0,\r",
+							"    \"response\": 0.4,\r",
+							"    \"requestType\": \"tour\"\r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Response matches one of the expected objects\", function () {\r",
+							"    pm.expect(actualResponse).to.satisfy(response => \r",
+							"        _.isEqual(response, expectedResponse1) || _.isEqual(response, expectedResponse2)\r",
+							"    );\r",
 							"});\r",
 							""
 						],
@@ -122,6 +349,7 @@
 				}
 			],
 			"id": "2c228255-09c1-4fd4-87b1-2433068b0265",
+			"id": "d94a8747-3271-4290-9113-b9b1db8f6497",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
 			},
@@ -131,6 +359,7 @@
 				"body": {
 					"mode": "raw",
 					"raw": "{\r\n    \"requestType\": \"tour\",\r\n    \"places\": [],\r\n    \"earthRadius\": 1,\r\n    \"response\": 1\r\n}",
+					"raw": "{\r\n  \"requestType\"    : \"tour\",\r\n  \"earthRadius\"    : 9999999.0,\r\n  \"response\"       : 0.4,\r\n  \"places\"         : [{\"name\":\"540 South Taft Hill Road\",\"latitude\":\"40.5800977149077\",\"longitude\":\"-105.11495590209961\",\"municipality\":\"Fort Collins\",\"region\":\"Colorado\",\"country\":\"United States\",\"postcode\":\"80521\",\"defaultDisplayName\":\"540 South Taft Hill Road\"},{\"name\":\"748 Cherokee Drive\",\"latitude\":\"40.56328363304969\",\"longitude\":\"-105.06242752075197\",\"municipality\":\"Fort Collins\",\"region\":\"Colorado\",\"country\":\"United States\",\"postcode\":\"80525\",\"defaultDisplayName\":\"748 Cherokee Drive\"},{\"name\":\"1960 Kingsborough Drive\",\"latitude\":\"40.56315327482735\",\"longitude\":\"-105.11272430419923\",\"municipality\":\"Fort Collins\",\"region\":\"Colorado\",\"country\":\"United States\",\"postcode\":\"80526\",\"defaultDisplayName\":\"1960 Kingsborough Drive\"},{\"name\":\"635 Stover Street\",\"latitude\":\"40.57853379250181\",\"longitude\":\"-105.0670623779297\",\"municipality\":\"Fort Collins\",\"region\":\"Colorado\",\"country\":\"United States\",\"postcode\":\"80524\",\"defaultDisplayName\":\"635 Stover Street\"}]\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"

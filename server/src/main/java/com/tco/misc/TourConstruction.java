@@ -7,6 +7,8 @@ import com.tco.misc.CosinesCalculator;
 import com.tco.misc.HaversineCalculator;
 import com.tco.misc.VincentyCalculator;
 
+import com.tco.misc.CalculatorFactory;
+
 import com.tco.requests.DistanceRequest;
 
 import java.util.Map;
@@ -35,47 +37,45 @@ import com.tco.misc.BadRequestException;
     private static final Logger log = LoggerFactory.getLogger(TourConstruction.class);
 
     public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException {
-        
         int N = places.size();
         long[][] distances = new long[N][N];
-    
-       if(N == 0){return places;}
-     
+
+        if (N == 0) return places;
+
         CalculatorFactory calculatorFactory = new CalculatorFactory(radius);
-        DistanceCalculator calculator;
-    
-       
-        if (formula == null || formula.isEmpty()) {
-            calculator = calculatorFactory.get("vincenty");
-        } else if (formula.equals("haversine")) {
-            calculator = calculatorFactory.get("haversine");
-        } else if (formula.equals("cosines")) {
-            calculator = calculatorFactory.get("cosines");
-        } else if (formula.equals("vincenty")) {
-            calculator = calculatorFactory.get("vincenty");
-        } else {
-            throw new BadRequestException(); 
-        }
-    
+        DistanceCalculator calculator = getCalculator(calculatorFactory, formula);
+
         for (int i = 0; i < N; i++) {
             for (int j = 0; j < N; j++) {
                 if (i != j) {
-                    Place fromPlace = convertJsonToPlace(places.get(i));  
-                    Place toPlace = convertJsonToPlace(places.get(j));    
+                    Place fromPlace = convertJsonToPlace(places.get(i));
+                    Place toPlace = convertJsonToPlace(places.get(j));
                     if (fromPlace != null && toPlace != null) {
                         distances[i][j] = calculator.between(fromPlace, toPlace, radius);
                     } else {
-                        throw new BadRequestException(); 
+                        throw new BadRequestException();
                     }
                 } else {
                     distances[i][j] = 0;
                 }
             }
         }
-    
+
+        return constructTourFromDistances(places, distances);
+    }
+
+    private DistanceCalculator getCalculator(CalculatorFactory calculatorFactory, String formula) throws BadRequestException {
+        if (formula == null || formula.isEmpty()) {
+            return calculatorFactory.get("vincenty");
+        }
+        return calculatorFactory.get(formula); // Reuse the factory's logic
+    }
+
+    private Places constructTourFromDistances(Places places, long[][] distances) {
+        int N = places.size();
         int[] tour = new int[N];
         boolean[] visited = new boolean[N];
-        int current = 0; 
+        int current = 0;
         tour[0] = current;
         visited[current] = true;
         int tourIndex = 1;
@@ -96,64 +96,57 @@ import com.tco.misc.BadRequestException;
             current = nearest;
         }
     
-        
         Places result = new Places();
         for (int i = 0; i < N; i++) {
-            Place place = convertJsonToPlace(places.get(tour[i])); 
-            result.add(place);
+            
+            Place place = convertJsonToPlace(places.get(tour[i]));
+            if (place != null) {
+                result.add(place);
+            }
         }
     
         return result;
     }
     
-    
 
     public void improve() {
-        // Improve method to be implemented by subclasses
+        
     }
-    
+
     public Place convertJsonToPlace(Object placeObj) {
         if (placeObj instanceof Place) {
-
             return (Place) placeObj;
         } else if (placeObj instanceof Map) {
             Map<?, ?> map = (Map<?, ?>) placeObj;
-            Double latitude = null;
-            Double longitude = null;
-    
-            if (map.get("latitude") != null) {
-                latitude = Double.valueOf(map.get("latitude").toString());
-            }
-            if (map.get("longitude") != null) {
-                longitude = Double.valueOf(map.get("longitude").toString());
-            }
+            Double latitude = extractDoubleFromMap(map, "latitude");
+            Double longitude = extractDoubleFromMap(map, "longitude");
 
             if (latitude != null && longitude != null) {
-                Place place = new Place(latitude, longitude);
-
-                if (map.get("name") != null) {
-                    place.put("name", map.get("name").toString());
-                }
-                if (map.get("streetAddress") != null) {
-                    place.put("streetAddress", map.get("streetAddress").toString());
-                }
-                if (map.get("municipality") != null) {
-                    place.put("municipality", map.get("municipality").toString());
-                }
-                if (map.get("region") != null) {
-                    place.put("region", map.get("region").toString());
-                }
-                if (map.get("country") != null) {
-                    place.put("country", map.get("country").toString());
-                }
-                if (map.get("postcode") != null) {
-                    place.put("postcode", map.get("postcode").toString());
-                }
-                return place;
+                return buildPlaceFromMap(map, latitude, longitude);
             }
         }
-    
         return null;
     }
 
- }
+    private Double extractDoubleFromMap(Map<?, ?> map, String key) {
+        if (map.get(key) != null) {
+            return Double.valueOf(map.get(key).toString());
+        }
+        return null;
+    }
+
+    private Place buildPlaceFromMap(Map<?, ?> map, Double latitude, Double longitude) {
+        Place place = new Place(latitude, longitude);
+        setPlaceAttributes(map, place, "name", "streetAddress", "municipality", "region", "country", "postcode");
+        return place;
+    }
+
+    private void setPlaceAttributes(Map<?, ?> map, Place place, String... attributes) {
+        for (String attribute : attributes) {
+            if (map.get(attribute) != null) {
+                place.put(attribute, map.get(attribute).toString());
+            }
+        }
+    }
+}
+

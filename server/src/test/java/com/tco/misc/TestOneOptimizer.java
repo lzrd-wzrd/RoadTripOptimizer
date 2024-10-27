@@ -16,7 +16,7 @@ import com.tco.misc.BadRequestException;
 public class TestOneOptimizer {
     
     @Test 
-    @DisplayName("Test Construct Method")
+    @DisplayName("c836890699: Test Construct Method")
     public void testConstruct() throws BadRequestException {
         TourConstruction oneOp = new OneOptimizer();
         Places cities = new Places();
@@ -34,4 +34,24 @@ public class TestOneOptimizer {
         Places optimizedCities = oneOp.construct(cities, earthRadius, formula, response);
         assertEquals(cities, optimizedCities);
     }
+
+    @Test
+    @DisplayName("nolschro-Test Optimization Completeness")
+    public void testOptimizationCompleteness() throws BadRequestException {
+    TourConstruction oneOp = new OneOptimizer();
+    Places cities = new Places();
+    Place cityA = new Place(39.0, -104.0);
+    Place cityB = new Place(42.0, -110.0);
+    Place cityC = new Place(-40.0, -104.0);
+    cities.add(cityA);
+    cities.add(cityB);
+    cities.add(cityC);
+
+    Places optimizedCities = oneOp.construct(cities, 6371.0, null, 0.7);
+
+    assertTrue(optimizedCities.contains(cityA));
+    assertTrue(optimizedCities.contains(cityB));
+    assertTrue(optimizedCities.contains(cityC));
+}
+
 }
