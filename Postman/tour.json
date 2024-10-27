@@ -97,6 +97,58 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "mckone52: check empty tour",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "c57b571c-66da-43b1-aa8a-e0da8d1831fd",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response body is not empty\", () => {\r",
+							"    const responseBody = pm.response.text();\r",
+							"    pm.expect(responseBody).to.not.be.oneOf([{}, null, \"\"]);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "2c228255-09c1-4fd4-87b1-2433068b0265",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"tour\",\r\n    \"places\": [],\r\n    \"earthRadius\": 1,\r\n    \"response\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
