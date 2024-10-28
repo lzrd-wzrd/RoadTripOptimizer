@@ -53,5 +53,16 @@ public class TestNoOptimizer {
     assertEquals(cityA, optimizedCities.get(0));
     assertEquals(cityB, optimizedCities.get(1));
 }
+    @Test
+    @DisplayName("mallpass: Empty Places List")
+    public void testEmptyPlacesList() throws BadRequestException {
+        TourConstruction noOp = new NoOptimizer();
+        Places emptyPlaces = new Places();
+        
+        Places result = noOp.construct(emptyPlaces, 6371.0, null, 0.7);
+        
+        assertEquals(0, result.size());
+        assertSame(emptyPlaces, result);
+    }
 
 }
