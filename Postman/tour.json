@@ -371,6 +371,69 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "kjoshi01: Duplicate Location Tour Test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "c4224ff8-5ab2-4468-bdba-ca0ee7a638b7",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => { \r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const expectedResponse = {\r",
+							"    \"places\": [\r",
+							"        { \"name\": \"Phoenix, Arizona\", \"latitude\": \"33.489798\", \"longitude\": \"-111.926375\" },\r",
+							"        { \"name\": \"Scottsdale, Arizona\", \"latitude\": \"33.489798\", \"longitude\": \"-111.926375\" }\r",
+							"    ],\r",
+							"    \"requestType\": \"tour\",\r",
+							"    \"earthRadius\": 9999999.0,\r",
+							"    \"response\": 0.4,\r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"    pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "726e6fb5-ae92-40a4-8822-96ec38ab2b4a",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"tour\",\r\n  \"earthRadius\": 9999999.0,\r\n  \"response\": 0.4,\r\n  \"places\": [\r\n    { \"name\": \"Phoenix, Arizona\", \"latitude\": \"33.489798\", \"longitude\": \"-111.926375\" },\r\n    { \"name\": \"Scottsdale, Arizona\", \"latitude\": \"33.489798\", \"longitude\": \"-111.926375\" }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
