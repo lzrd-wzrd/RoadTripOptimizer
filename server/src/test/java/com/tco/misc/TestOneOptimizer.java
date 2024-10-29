@@ -54,4 +54,15 @@ public class TestOneOptimizer {
     assertTrue(optimizedCities.contains(cityC));
 }
 
+@Test
+@DisplayName("nolschro-Test Empty List Handling")
+public void testEmptyListHandling() throws BadRequestException {
+    TourConstruction oneOp = new OneOptimizer();
+    Places emptyCities = new Places();
+
+    Places optimizedCities = oneOp.construct(emptyCities, 6371.0, null, 0.7);
+
+    assertTrue(optimizedCities.isEmpty(), "The optimized list should be empty when input is empty.");
+}
+
 }
