@@ -1,5 +1,10 @@
 package com.tco.requests;
 
+import java.util.*;
+import java.lang.reflect.Method;
+import java.lang.reflect.*;
+import java.lang.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
@@ -10,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.tco.misc.BadRequestException;
 import com.tco.request.Distances;
+import com.tco.requests.DistanceRequest;
 
 public class TestDistanceRequest {
 
@@ -94,7 +100,7 @@ public class TestDistanceRequest {
 
         Distances distances = distanceRequest.getDistances();
         assertTrue(distances.get(0) > 0);  
-}
+    }
 
     @Test
     @DisplayName("mckone52: Distances calculated correctly using cosines formula")
@@ -105,7 +111,7 @@ public class TestDistanceRequest {
 
         Distances distances = distanceRequest.getDistances();
         assertTrue(distances.get(0) > 0);  
-}
+    }
     @Test
     @DisplayName("mckone52: Handles multiple places correctly")
     public void multiplePlaces() throws BadRequestException {
@@ -120,14 +126,46 @@ public class TestDistanceRequest {
         Distances distances = distanceRequest.getDistances();
         assertEquals(places.size(), distances.size()); 
         assertTrue(distances.get(0) > 0);  
-}
-@Test
-@DisplayName("mckone52: Handles null places list")
-public void nullPlaces() throws BadRequestException {
-    distanceRequest.setPlaces(null);  
-    distanceRequest.buildResponse();
+    }
+    @Test
+    @DisplayName("mckone52: Handles null places list")
+    public void nullPlaces() throws BadRequestException {
+        distanceRequest.setPlaces(null);  
+        distanceRequest.buildResponse();
 
-    Distances distances = distanceRequest.getDistances();
-    assertEquals(0, distances.size());  
-}
+        Distances distances = distanceRequest.getDistances();
+        assertEquals(0, distances.size());  
+    }
+    @Test 
+    @DisplayName("c836890699: Tests if (placeObj instanceof Map) of convertToPlace()")
+    public void instanceOfMap() throws NoSuchMethodException, IllegalAccessException, InvocationTargetException, BadRequestException {
+        Map<String, Double> mapObject1 = new HashMap<>();
+        mapObject1.put("latitude", -40.0);
+        mapObject1.put("longitude", 100.0); 
+        Place expectedPlace = new Place(-40.0, 100.0);
+
+        DistanceRequest distRequest = new DistanceRequest();
+        distRequest.setFormula("vincenty");
+        distRequest.setEarthRadius(earthRadius);
+        distRequest.buildResponse();
+
+        Method method = DistanceRequest.class.getDeclaredMethod("convertToPlace", Object.class);
+        method.setAccessible(true);
+        Place convertedPlace = (Place) method.invoke(distRequest, mapObject1);
+        assertEquals(convertedPlace, expectedPlace);
+    }
+    @Test 
+    @DisplayName("c836890699: convertToPlace() returns null")
+    public void returnsNull() throws NoSuchMethodException, IllegalAccessException, InvocationTargetException, BadRequestException {
+        Distances distancesObj = new Distances();
+
+        DistanceRequest distRequest = new DistanceRequest();
+        distRequest.setFormula("vincenty");
+        distRequest.setEarthRadius(earthRadius);
+        distRequest.buildResponse();
+        
+        Method method = DistanceRequest.class.getDeclaredMethod("convertToPlace", Object.class);
+        method.setAccessible(true);
+        assertEquals(method.invoke(distRequest, distancesObj), null);
+    }
 }
