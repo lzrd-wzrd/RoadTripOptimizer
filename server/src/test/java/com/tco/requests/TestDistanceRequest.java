@@ -168,4 +168,22 @@ public class TestDistanceRequest {
         method.setAccessible(true);
         assertEquals(method.invoke(distRequest, distancesObj), null);
     }
+    @Test 
+    @DisplayName("c836890699: Testing setters and getters")
+    public void settersAndGetters() throws BadRequestException {
+        distanceRequest.setPlaces(places);
+        distanceRequest.setFormula("vincenty");
+        distanceRequest.buildResponse();
+
+        assertEquals(distanceRequest.getPlaces(), places);
+        assertEquals(distanceRequest.getEarthRadius(), earthRadius);
+        assertEquals(distanceRequest.getFormula(), "vincenty");
+
+        Distances d = new Distances();
+        d.add(new Long(5));
+        d.add(new Long(10));
+        d.add(new Long(15));
+        distanceRequest.setDistances(d);
+        assertEquals(d, distanceRequest.getDistances());
+    }
 }
