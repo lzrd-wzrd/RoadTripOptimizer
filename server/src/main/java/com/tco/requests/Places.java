@@ -15,19 +15,19 @@ public class Places extends ArrayList<Place> {
     import java.util.ArrayList;
     
     public class Places extends ArrayList<Place> {
-    
-        
         public List<Place> findNearbyPlaces(double latitude, double longitude, double radius) {
             List<Place> nearbyPlaces = new ArrayList<>();
-            DistanceCalculator distanceCalculator = new HaversineCalculator(3958.8); 
+            DistanceCalculator distanceCalculator = new HaversineCalculator(3958.8);
+    
             Place searchLocation = new Place(latitude, longitude);
     
             for (Place place : this) {
-                long distance = distanceCalculator.between(searchLocation, place, 3958.8); // Using Earth radius in miles
+                long distance = distanceCalculator.between(searchLocation, place, 3958.8);
                 if (distance <= radius) {
                     nearbyPlaces.add(place);
                 }
             }
+    
             return nearbyPlaces;
         }
     }
