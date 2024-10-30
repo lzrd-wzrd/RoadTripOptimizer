@@ -1,5 +1,8 @@
 package com.tco.requests;
 
+import com.tco.misc.DistanceCalculator;
+import com.tco.misc.HaversineCalculator;
+import java.util.List;
 import java.util.ArrayList;
 
 public class Places extends ArrayList<Place> {
