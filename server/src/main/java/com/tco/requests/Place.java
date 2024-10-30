@@ -26,4 +26,11 @@ public class Place extends HashMap<String, String> implements GeographicCoordina
         // Convert longitude to radians
         return Math.toRadians(longitude);
     }
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
 }
