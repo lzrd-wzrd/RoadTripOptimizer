@@ -1,8 +1,11 @@
 package com.tco.misc;
+
 import com.tco.requests.Place;
-import com.tco.requests.Place;
+import com.tco.requests.Places;
 import java.sql.*;
+
 public class Database {
+
     public static Places near(double minLat, double maxLat, double minLon, double maxLon) throws Exception {
         String sql = "SELECT id, name, latitude, longitude FROM world " +
                      "WHERE latitude BETWEEN " + minLat + " AND " + maxLat +
@@ -37,6 +40,7 @@ public class Database {
             double longitude = rs.getDouble("longitude");
             Place place = new Place(latitude, longitude);
             
+            // Populate only id and name
             place.put("id", rs.getString("id"));
             place.put("name", rs.getString("name"));
             
@@ -44,4 +48,5 @@ public class Database {
         }
         return places;
     }
+    
 }
