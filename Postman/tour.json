@@ -434,6 +434,72 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "kjoshi01: Tour Construction Basic Functionality Test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "36c72017-5231-4d29-8de5-5e98299cfb81",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response contains 'places'\", function () {\r",
+							"    pm.expect(actualResponse).to.have.property(\"places\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Verify tour order\", function () {\r",
+							"    pm.expect(actualResponse.places.length).to.equal(3);\r",
+							"\r",
+							"    // Check that New York is first, assuming it starts with the first place\r",
+							"    pm.expect(actualResponse.places[0].name).to.equal(\"New York, USA\");\r",
+							"\r",
+							"    // Check that each place in the response has a name, latitude, and longitude\r",
+							"    actualResponse.places.forEach(place => {\r",
+							"        pm.expect(place).to.have.property(\"name\");\r",
+							"        pm.expect(place).to.have.property(\"latitude\");\r",
+							"        pm.expect(place).to.have.property(\"longitude\");\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "695a175a-6297-49e3-8a43-6e464c0f0827",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"tour\",\r\n  \"earthRadius\": 6371.0,\r\n  \"response\": 1.0,\r\n  \"places\": [\r\n    { \"name\": \"New York, USA\", \"latitude\": \"40.7128\", \"longitude\": \"-74.0060\" },\r\n    { \"name\": \"Los Angeles, USA\", \"latitude\": \"34.0522\", \"longitude\": \"-118.2437\" },\r\n    { \"name\": \"London, UK\", \"latitude\": \"51.5074\", \"longitude\": \"-0.1278\" }\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/tour",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"tour"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
