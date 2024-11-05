@@ -12,6 +12,7 @@ public class ConfigRequest extends Request {
 
     private String serverName;
     private List<String> features;
+    private List<String> formulae;
 
     @Override
     public void buildResponse() {
@@ -21,6 +22,12 @@ public class ConfigRequest extends Request {
         features.add("distances");
         features.add("tour");
         features.add("near");
+
+        formulae = new ArrayList<>();
+        formulae.add("vincenty");
+        formulae.add("haversine");
+        formulae.add("cosines");
+        
         log.trace("buildResponse -> {}", this);
     }
 
