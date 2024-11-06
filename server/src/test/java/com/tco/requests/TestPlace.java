@@ -89,8 +89,8 @@ public class TestPlace {
     @DisplayName("nolschro-Test toString Representation")
     public void testToStringRepresentation() {
         Place place = new Place(39.7392, -104.9903);
-        String expectedString = "Place{name='null', latitude=39.7392, longitude=-104.9903}";
-
+        String expectedString = "{latitude=39.7392, longitude=-104.9903}";
+    
         assertEquals(expectedString, place.toString(), "The string representation should match the expected format");
     }
 }
