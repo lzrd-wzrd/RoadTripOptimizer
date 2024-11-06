@@ -74,7 +74,7 @@ public class TestVincentyCalculator {
 @Test
 @DisplayName("nolschro-Test Zero Distance Between Same Places")
 public void testZeroDistanceBetweenSamePlaces() {
-    DistanceCalculator calculator = new HaversineCalculator(6371.0);
+    DistanceCalculator calculator = new VincentyCalculator(6371.0);
     Place cityA = new Place(39.0, -104.0);
 
     long distance = calculator.between(cityA, cityA, 6371.0);
@@ -85,7 +85,7 @@ public void testZeroDistanceBetweenSamePlaces() {
 @Test
 @DisplayName("nolschro-Test Maximum Possible Distance")
 public void testMaximumPossibleDistance() {
-    DistanceCalculator calculator = new HaversineCalculator(6371.0);
+    DistanceCalculator calculator = new VincentyCalculator(6371.0);
     Place cityA = new Place(0.0, 0.0);
     Place cityB = new Place(0.0, 180.0);
 
