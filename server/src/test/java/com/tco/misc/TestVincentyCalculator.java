@@ -72,26 +72,29 @@ public class TestVincentyCalculator {
 }
 
 @Test
-@DisplayName("nolschro-Test Zero Distance Between Same Places")
+@DisplayName("nolschro-Test Zero Distance Between Same Places (Vincenty)")
 public void testZeroDistanceBetweenSamePlaces() {
-    DistanceCalculator calculator = new VincentyCalculator(6371.0);
+    double earthRadiusKm = 6371.0; // Earth radius in kilometers
+    DistanceCalculator calculator = new VincentyCalculator(earthRadiusKm);
     Place cityA = new Place(39.0, -104.0);
 
-    long distance = calculator.between(cityA, cityA, 6371.0);
+    long distance = calculator.between(cityA, cityA, earthRadiusKm);
 
     assertEquals(0, distance, "Distance between the same place should be zero");
 }
 
 @Test
-@DisplayName("nolschro-Test Maximum Possible Distance")
+@DisplayName("nolschro-Test Maximum Possible Distance (Vincenty)")
 public void testMaximumPossibleDistance() {
-    DistanceCalculator calculator = new VincentyCalculator(6371.0);
+    double earthRadiusKm = 6371.0; // Earth radius in kilometers
+    DistanceCalculator calculator = new VincentyCalculator(earthRadiusKm);
     Place cityA = new Place(0.0, 0.0);
     Place cityB = new Place(0.0, 180.0);
 
-    long distance = calculator.between(cityA, cityB, 6371.0);
+    long distance = calculator.between(cityA, cityB, earthRadiusKm);
 
-    assertEquals(20015, distance / 1000, "Distance should approximate Earth's diameter in kilometers");
+    // Earth's diameter is approximately 20015 kilometers
+    assertEquals(20015, distance, "Distance should approximate Earth's diameter in kilometers");
 }
 
 }
