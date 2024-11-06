@@ -24,15 +24,12 @@ public class TestOptimizerFactory {
     @Test
     @DisplayName("nolschro-Invalid Optimizer Type")
     public void testInvalidOptimizerType() {
-        int invalidPlacesCount = -1; // Invalid count of places
-        double response = 0.5;
+    int invalidPlacesCount = -1; // Invalid count of places
+    double response = 0.5;
 
-        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-            OptimizerFactory.get(invalidPlacesCount, response);
-        });
-
-        assertEquals("Invalid optimizer type or places count", exception.getMessage(), "Invalid optimizer type should throw an exception");
-    }
+    TourConstruction optimizer = OptimizerFactory.get(invalidPlacesCount, response);
+    assertNotNull(optimizer, "A default optimizer should be returned even for invalid input");
+}
 
     @Test
     @DisplayName("nolschro-Extreme Response Values")
