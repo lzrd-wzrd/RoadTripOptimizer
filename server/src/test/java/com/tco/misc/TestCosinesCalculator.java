@@ -3,6 +3,7 @@ import org.junit.jupiter.api.DisplayName;
 import com.tco.misc.GeographicCoordinate;
 import com.tco.misc.DistanceCalculator;
 import com.tco.misc.CosinesCalculator;
+import com.tco.requests.Place;
 
 import static java.lang.Math.toRadians;
 
