@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 import com.tco.misc.BadRequestException;
 import com.tco.misc.OptimizerFactory;
 import com.tco.misc.TourConstruction;
+import com.tco.misc.CalculatorFactory;
 
 public class TourRequest extends Request {
 
@@ -17,18 +18,27 @@ public class TourRequest extends Request {
 
     @Override
     public void buildResponse() throws BadRequestException {
+        validateFormula();
+
         int N = places.size();
         TourConstruction optimizer = OptimizerFactory.get(N, response);
         this.places = optimizer.construct(places, earthRadius, formula, response);
         log.trace("buildResponse -> {}", this);
-}
+    }
 
-    // Helper method to validate the places list
+    private void validateFormula() throws BadRequestException {
+        try {
+            CalculatorFactory factory = new CalculatorFactory(earthRadius);
+            factory.get(formula != null ? formula : "vincenty");
+        } catch (IllegalArgumentException e) {
+            throw new BadRequestException("Invalid formula: " + formula);
+        }
+    }
+
     private boolean isValidPlaces() {
         return places != null && !places.isEmpty();
     }
 
-    // Getters and setters
     public Places getPlaces() {
         return places;
     }
@@ -52,6 +62,7 @@ public class TourRequest extends Request {
     public void setFormula(String formula) {
         this.formula = formula;
     }
+
     public Double getResponse() {
         return response;
     }
