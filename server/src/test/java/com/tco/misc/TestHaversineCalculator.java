@@ -53,7 +53,7 @@ public class TestHaversineCalculator {
         assertEquals(expectedDistance, calculatedDistance, "The rounded distance calculation is incorrect.");
     }
 
-    Test
+    @Test
 @DisplayName("nolschro-Test Zero Distance Between Same Places")
 public void testZeroDistanceBetweenSamePlaces() {
     DistanceCalculator calculator = new HaversineCalculator(6371.0);

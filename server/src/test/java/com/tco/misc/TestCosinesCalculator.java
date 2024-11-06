@@ -66,7 +66,7 @@ public class TestCosinesCalculator {
             assertEquals(expectedDistance, calculatedDistance, 1.0, "calculated distance is incorrect");
         }
 
-        Test
+        @Test
         @DisplayName("nolschro-Test Zero Distance Between Same Places")
         public void testZeroDistanceBetweenSamePlaces() {
             DistanceCalculator calculator = new HaversineCalculator(6371.0);
