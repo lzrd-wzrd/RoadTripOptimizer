@@ -57,4 +57,8 @@ public void testFindNearbyPlacesWithinRadius() {
     assertEquals("51.0", nearbyPlaces.get(1).get("latitude"));
     assertEquals("-106.0", nearbyPlaces.get(1).get("longitude"));
 }
+
+
+
+
 }
