@@ -79,13 +79,14 @@ public class TestTourRequest {
     @Test
     @DisplayName("nolschro-Test Invalid Formula")
     public void testInvalidFormula() {
-        tourRequest.setPlaces(places);
-        tourRequest.setFormula("invalid_formula");  // Set an invalid formula
+    tourRequest.setPlaces(places);
+    tourRequest.setFormula("invalid_formula");  // Set an invalid formula
 
-        assertThrows(BadRequestException.class, () -> {
-            tourRequest.buildResponse();
-        }, "An invalid formula should throw BadRequestException");
-    }
+    assertThrows(BadRequestException.class, () -> {
+        tourRequest.buildResponse();
+    }, "An invalid formula should throw BadRequestException");
+}
+
 
     @Test
     @DisplayName("nolschro-Test Null Earth Radius")
