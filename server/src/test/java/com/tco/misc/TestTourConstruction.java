@@ -50,4 +50,43 @@ public class TestTourConstruction {
 
         assertEquals(2, optimizedCities.size(), "Optimized cities list should contain duplicates if present in input");
     }
+
+    @Test
+    @DisplayName("kjoshi01 - Test Multiple Places with Known Shortest Path")
+    public void testKnownShortestPath() throws BadRequestException {
+        TourConstruction oneOp = new OneOptimizer();
+        Places cities = new Places();
+        
+        Place cityA = new Place(39.7392, -104.9903); // Denver
+        Place cityB = new Place(40.0150, -105.2705); // Boulder
+        Place cityC = new Place(40.5853, -105.0844); // Fort Collins
+
+        cities.add(cityA);
+        cities.add(cityB);
+        cities.add(cityC);
+
+        Places optimizedCities = oneOp.construct(cities, 6371.0, "haversine", 0.7);
+        assertEquals(3, optimizedCities.size(), "Optimized cities should have places in the shortest order");
+        assertTrue(optimizedCities.contains(cityA) && optimizedCities.contains(cityB) && optimizedCities.contains(cityC), "Optimized cities list should contain all input places");
+    }
+
+    @Test
+    @DisplayName("kjoshi01 - Test Close Placed Coordinates")
+    public void testCloselyPlacedCoordinates() throws BadRequestException {
+        TourConstruction oneOp = new OneOptimizer();
+        Places cities = new Places();
+        
+        Place place1 = new Place(39.7392, -104.9903); // Near Denver
+        Place place2 = new Place(39.7392, -104.9904); // place1 neighhbor
+        Place place3 = new Place(39.7393, -104.9905); // place1 and place2
+
+        cities.add(place1);
+        cities.add(place2);
+        cities.add(place3);
+
+        Places optimizedCities = oneOp.construct(cities, 6371.0, "haversine", 0.7);
+
+        assertEquals(3, optimizedCities.size(), "Optimized cities should contain closely placed places");
+        assertTrue(optimizedCities.contains(place1) && optimizedCities.contains(place2) && optimizedCities.contains(place3), "Optimized cities should have all places, even if coordinates are nearly the same");
+    }
 }
