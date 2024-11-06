@@ -64,5 +64,77 @@ public class TestTourRequest {
         Places optimizedPlaces = tourRequest.getPlaces();
         assertEquals(places.size(), optimizedPlaces.size());  // Check if all places are optimized
     }
+
+    @Test
+    @DisplayName("nolschro-Test Empty Places List")
+    public void testEmptyPlacesList() throws BadRequestException {
+        places.clear();  // No places added
+        tourRequest.setPlaces(places);
+        tourRequest.setFormula("vincenty");
+        tourRequest.buildResponse();
+
+        assertTrue(tourRequest.getPlaces().isEmpty(), "Optimized places should be empty when input list is empty");
+    }
+
+    @Test
+    @DisplayName("nolschro-Test Invalid Formula")
+    public void testInvalidFormula() {
+    tourRequest.setPlaces(places);
+    tourRequest.setFormula("invalid_formula");  // Set an invalid formula
+
+    assertThrows(BadRequestException.class, () -> {
+        tourRequest.buildResponse();
+    }, "An invalid formula should throw BadRequestException");
+}
+
+
+    @Test
+    @DisplayName("nolschro-Test Null Earth Radius")
+    public void testNullEarthRadius() {
+        tourRequest.setEarthRadius(null);  // Set radius to null
+        tourRequest.setPlaces(places);
+        tourRequest.setFormula("vincenty");
+
+        assertThrows(NullPointerException.class, () -> {
+            tourRequest.buildResponse();
+        }, "Null earth radius should cause a NullPointerException");
+    }
+
+    @Test
+    @DisplayName("nolschro-Test Extremely Large Earth Radius")
+    public void testExtremelyLargeEarthRadius() throws BadRequestException {
+        tourRequest.setEarthRadius(1e10);  // Set a very large radius
+        tourRequest.setPlaces(places);
+        tourRequest.setFormula("vincenty");
+        tourRequest.buildResponse();
+
+        Places optimizedPlaces = tourRequest.getPlaces();
+        assertEquals(places.size(), optimizedPlaces.size(), "Extremely large earth radius should still handle places correctly");
+    }
+
+    @Test
+    @DisplayName("nolschro-Test Duplicate Places")
+    public void testDuplicatePlaces() throws BadRequestException {
+        places.add(place1);  // Duplicate of New York
+        tourRequest.setPlaces(places);
+        tourRequest.setFormula("vincenty");
+        tourRequest.buildResponse();
+
+        Places optimizedPlaces = tourRequest.getPlaces();
+        assertEquals(places.size(), optimizedPlaces.size(), "Optimized places should handle duplicates correctly");
+    }
+
+    @Test
+    @DisplayName("nolschro-Test Negative Coordinates")
+    public void testNegativeCoordinates() throws BadRequestException {
+        Place southWestPlace = new Place(-34.6037, -58.3816); // Buenos Aires, Argentina
+        places.add(southWestPlace);
+        tourRequest.setPlaces(places);
+        tourRequest.setFormula("vincenty");
+        tourRequest.buildResponse();
+
+        Places optimizedPlaces = tourRequest.getPlaces();
+        assertEquals(places.size(), optimizedPlaces.size(), "Optimized places should handle negative coordinates correctly");
+    }
     
 }
