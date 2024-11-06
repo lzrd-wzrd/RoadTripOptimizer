@@ -14,8 +14,11 @@ package com.tco.misc;
 
 public class OptimizerFactory {
     
-    public static TourConstruction get(int N, Double response){
-        if(N < 200 && response > 0.69){ return new OneOptimizer();}
-        else{return new NoOptimizer();}
+    public static TourConstruction get(int N, Double response) {
+        if (N < 200 && response > 0.69) { 
+            return new OneOptimizer();
+        } else {
+            return new NoOptimizer();
+        }
     }
 }
