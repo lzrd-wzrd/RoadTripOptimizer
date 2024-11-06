@@ -68,26 +68,29 @@ public class TestCosinesCalculator {
         }
 
         @Test
-        @DisplayName("nolschro-Test Zero Distance Between Same Places")
-        public void testZeroDistanceBetweenSamePlaces() {
-            DistanceCalculator calculator = new CosinesCalculator(6371.0);
-            Place cityA = new Place(39.0, -104.0);
-        
-            long distance = calculator.between(cityA, cityA, 6371.0);
-        
-            assertEquals(0, distance, "Distance between the same place should be zero");
-        }
-        
-        @Test
-        @DisplayName("nolschro-Test Maximum Possible Distance")
-        public void testMaximumPossibleDistance() {
-            DistanceCalculator calculator = new CosinesCalculator(6371.0);
-            Place cityA = new Place(0.0, 0.0);
-            Place cityB = new Place(0.0, 180.0);
-        
-            long distance = calculator.between(cityA, cityB, 6371.0);
-        
-            assertEquals(20015, distance / 1000, "Distance should approximate Earth's diameter in kilometers");
-        }
+    @DisplayName("nolschro-Test Zero Distance Between Same Places")
+    public void testZeroDistanceBetweenSamePlaces() {
+        double earthRadiusKm = 6371.0; // Earth radius in kilometers
+        DistanceCalculator calculator = new CosinesCalculator(earthRadiusKm);
+        Place cityA = new Place(39.0, -104.0);
+
+        long distance = calculator.between(cityA, cityA, earthRadiusKm);
+
+        assertEquals(0, distance, "Distance between the same place should be zero");
+    }
+
+    @Test
+    @DisplayName("nolschro-Test Maximum Possible Distance")
+    public void testMaximumPossibleDistance() {
+        double earthRadiusKm = 6371.0; // Earth radius in kilometers
+        DistanceCalculator calculator = new CosinesCalculator(earthRadiusKm);
+        Place cityA = new Place(0.0, 0.0);
+        Place cityB = new Place(0.0, 180.0);
+
+        long distance = calculator.between(cityA, cityB, earthRadiusKm);
+
+        // Earth's diameter is approximately 20015 kilometers
+        assertEquals(20015, distance, "Distance should approximate Earth's diameter in kilometers");
+    }
 
 }
