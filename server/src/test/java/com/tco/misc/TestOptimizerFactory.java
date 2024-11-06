@@ -21,6 +21,33 @@ public class TestOptimizerFactory {
         assertTrue(noOp instanceof NoOptimizer);
     }
 
+    @Test
+    @DisplayName("nolschro-Invalid Optimizer Type")
+    public void testInvalidOptimizerType() {
+        int invalidPlacesCount = -1; 
+        double response = 0.5;
+
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> {
+            OptimizerFactory.get(invalidPlacesCount, response);
+        });
+
+        assertEquals("Invalid optimizer type or places count", exception.getMessage(), "Invalid optimizer type should throw an exception");
+    }
+
+    @Test
+    @DisplayName("nolschro-Extreme Response Values")
+    public void testExtremeResponseValues() {
+        int placesCount = 10;
+
+        // Test with an extremely low response value
+        TourConstruction lowResponseOptimizer = OptimizerFactory.get(placesCount, -100.0);
+        assertNotNull(lowResponseOptimizer, "Optimizer should handle very low response values without error");
+
+        // Test with an extremely high response value
+        TourConstruction highResponseOptimizer = OptimizerFactory.get(placesCount, 1000.0);
+        assertNotNull(highResponseOptimizer, "Optimizer should handle very high response values without error");
+    }
+
     
 
 }
