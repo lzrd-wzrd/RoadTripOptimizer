@@ -89,4 +89,23 @@ public class TestTourConstruction {
         assertEquals(3, optimizedCities.size(), "Optimized cities should contain closely placed places");
         assertTrue(optimizedCities.contains(place1) && optimizedCities.contains(place2) && optimizedCities.contains(place3), "Optimized cities should have all places, even if coordinates are nearly the same");
     }
+
+    @Test
+    @DisplayName("kjoshi01 - Test Large Number of Places")
+    public void testLargeNumberOfPlaces() throws BadRequestException {
+        TourConstruction oneOp = new OneOptimizer();
+        Places cities = new Places();
+
+    // 100 places with different coordinates
+        for (int i = 0; i < 100; i++) {
+        cities.add(new Place(39.0 + i * 0.01, -104.0 + i * 0.01));
+    }
+
+        Places optimizedCities = oneOp.construct(cities, 6371.0, "haversine", 0.7);
+        assertEquals(100, optimizedCities.size(), "Optimized cities list should contain all input places for a large dataset");
+        for (int i = 0; i < 100; i++) {
+        assertTrue(optimizedCities.contains(new Place(39.0 + i * 0.01, -104.0 + i * 0.01)), "Optimized list should contain all input places");
+    }
+}
+
 }
