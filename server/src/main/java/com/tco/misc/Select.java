@@ -21,7 +21,7 @@ public class Select {
                "WHERE latitude BETWEEN " + minLat + " AND " + maxLat +
                " AND longitude BETWEEN " + minLon + " AND " + maxLon +
                " ORDER BY id ASC " +
-               " LIMIT " + limit + ";";
+               "LIMIT " + limit + ";";
     }
 
     public static String find(String match, int limit) {
