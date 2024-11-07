@@ -1,0 +1,42 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import com.tco.misc.Select;
+
+public class TestSelect {
+
+    @Test
+    @DisplayName("mckone52")
+    public void testNearBasicQuery() {
+        double minLat = -10.0;
+        double maxLat = 10.0;
+        double minLon = -20.0;
+        double maxLon = 20.0;
+        int limit = 5;
+        
+        String expectedQuery = "SELECT id, name, latitude, longitude FROM world " +
+                               "WHERE latitude BETWEEN -10.0 AND 10.0 " +
+                               "AND longitude BETWEEN -20.0 AND 20.0 " +
+                               "ORDER BY id ASC " +
+                               "LIMIT 5;";
+        assertEquals(expectedQuery, Select.near(minLat, maxLat, minLon, maxLon, limit));
+    }
+    
+    @Test
+    @DisplayName("mckone52")
+    public void testNearWithZeroLimit() {
+        double minLat = 0.0;
+        double maxLat = 50.0;
+        double minLon = -50.0;
+        double maxLon = 50.0;
+        int limit = 0;
+        
+        String expectedQuery = "SELECT id, name, latitude, longitude FROM world " +
+                               "WHERE latitude BETWEEN 0.0 AND 50.0 " +
+                               "AND longitude BETWEEN -50.0 AND 50.0 " +
+                               "ORDER BY id ASC " +
+                               "LIMIT 0;";
+        assertEquals(expectedQuery, Select.near(minLat, maxLat, minLon, maxLon, limit));
+    }
+
+}
