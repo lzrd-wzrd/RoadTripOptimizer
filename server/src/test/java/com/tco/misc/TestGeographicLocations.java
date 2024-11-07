@@ -36,6 +36,16 @@ public class TestGeographicLocations {
             assertTrue(calculatedDistance <= distance, "Place should be within the specified distance.");
         });
     }
+    @Test
+    @DisplayName("mckone52: Test with zero distance (expecting only the center place or no results)")
+    public void testNearEdgeCases() throws Exception {
+        int zeroDistance = 0;
+        Places zeroDistancePlaces = GeographicLocations.near(centerPlace, zeroDistance, earthRadius, formula, limit);
+        assertEquals(0, zeroDistancePlaces.size(), "Expected no places within zero distance.");
+        int largeDistance = 10000; // 10,000 km
+        Places allNearbyPlaces = GeographicLocations.near(centerPlace, largeDistance, earthRadius, formula, limit);
+        assertTrue(allNearbyPlaces.size() <= limit, "Should return results within the specified limit even for large distances.");
+    }
 
     // Define the distance calculation function using the Haversine formula or similar.
     private double calculateDistance(double lat, double lon, Place centerPlace) {
