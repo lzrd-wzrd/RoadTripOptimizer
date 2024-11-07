@@ -29,16 +29,32 @@ public abstract class TourConstruction {
 
     private long[][] calculateDistanceMatrix(Places places, double radius, String formula) throws BadRequestException {
         int N = places.size();
-        long[][] distances = new long[N][N];
+        long[][] distances = initializeDistanceMatrix(N);
         DistanceCalculator calculator = getCalculator(new CalculatorFactory(radius), formula);
-
-        for (int i = 0; i < N; i++) {
-            for (int j = 0; j < N; j++) {
-                distances[i][j] = (i == j) ? 0 : calculateDistance(places.get(i), places.get(j), calculator, radius);
-            }
+    
+        fillDistanceMatrix(places, distances, calculator, radius);
+        return distances;
+    }
+    
+    private long[][] initializeDistanceMatrix(int size) {
+        long[][] distances = new long[size][size];
+        for (int i = 0; i < size; i++) {
+            distances[i][i] = 0; 
         }
         return distances;
     }
+    
+    private void fillDistanceMatrix(Places places, long[][] distances, DistanceCalculator calculator, double radius) throws BadRequestException {
+        int N = places.size();
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                if (i != j) {
+                    distances[i][j] = calculateDistance(places.get(i), places.get(j), calculator, radius);
+                }
+            }
+        }
+    }
+    
 
     private long calculateDistance(Object from, Object to, DistanceCalculator calculator, double radius) throws BadRequestException {
         Place fromPlace = convertJsonToPlace(from);
