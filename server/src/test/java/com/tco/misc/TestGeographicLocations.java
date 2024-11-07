@@ -1,0 +1,55 @@
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import com.tco.requests.Place;
+import com.tco.requests.Places;
+import com.tco.misc.GeographicLocations;
+
+public class TestGeographicLocations {
+
+    private Place centerPlace;
+    private Double earthRadius;
+    private int limit;
+    private String formula;
+
+    @BeforeEach
+    public void setUp() {
+        // Assuming Place constructor only takes latitude and longitude as Doubles
+        centerPlace = new Place(40.748817, -73.985428); // Use Double values only for lat and lon
+        earthRadius = 6371.0;
+        limit = 5;
+        formula = "vincenty";
+    }
+
+    @Test
+    @DisplayName("mckone52: Test basic functionality of 'near' method within a 50 km range")
+    public void testNearBasicFunctionality() throws Exception {
+        int distance = 50;
+        Places nearbyPlaces = GeographicLocations.near(centerPlace, distance, earthRadius, formula, limit);
+        assertTrue(nearbyPlaces.size() <= limit, "Number of places returned should be within the limit.");
+        
+        nearbyPlaces.forEach(place -> {
+            double lat = place.getLatitude();
+            double lon = place.getLongitude();
+            double calculatedDistance = calculateDistance(lat, lon, centerPlace);
+            assertTrue(calculatedDistance <= distance, "Place should be within the specified distance.");
+        });
+    }
+
+    // Define the distance calculation function using the Haversine formula or similar.
+    private double calculateDistance(double lat, double lon, Place centerPlace) {
+        double centerLat = centerPlace.getLatitude();
+        double centerLon = centerPlace.getLongitude();
+        
+        // Example Haversine formula calculation
+        double dLat = Math.toRadians(lat - centerLat);
+        double dLon = Math.toRadians(lon - centerLon);
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                   Math.cos(Math.toRadians(centerLat)) * Math.cos(Math.toRadians(lat)) *
+                   Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        
+        return earthRadius * c;
+    }
+}
