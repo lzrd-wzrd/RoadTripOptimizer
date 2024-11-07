@@ -14,8 +14,8 @@
 					"script": {
 						"id": "e94c00bb-385d-4abf-9357-0e277f385afa",
 						"exec": [
-							"pm.test(\"Response is HTTP400 status\", () => {",
-							"    pm.response.to.have.status(400);",
+							"pm.test(\"Response is HTTP404 status\", () => {",
+							"    pm.response.to.have.status(404);",
 							"});"
 						],
 						"type": "text/javascript",
