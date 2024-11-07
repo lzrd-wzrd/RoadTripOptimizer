@@ -45,4 +45,13 @@ public class TestOptimizerFactory {
         assertNotNull(highResponseOptimizer, "Optimizer should handle very high response values without error");
     }    
 
+    @Test
+    @DisplayName("kjoshi01-Boundary Condition for Places Count")
+    public void testBoundaryConditionForPlacesCount() {
+        double response = 0.7;
+        TourConstruction boundaryOptimizer = OptimizerFactory.get(200, response);
+        assertTrue(boundaryOptimizer instanceof NoOptimizer, "Boundary count should return NoOptimizer");
+}
+
+
 }
