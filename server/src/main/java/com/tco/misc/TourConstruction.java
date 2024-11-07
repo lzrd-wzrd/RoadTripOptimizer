@@ -3,114 +3,103 @@ package com.tco.misc;
 import com.tco.requests.Place;
 import com.tco.requests.Places;
 
-import com.tco.misc.CosinesCalculator;
-import com.tco.misc.HaversineCalculator;
-import com.tco.misc.VincentyCalculator;
-
 import com.tco.misc.CalculatorFactory;
-
-import com.tco.requests.DistanceRequest;
+import com.tco.misc.BadRequestException;
 
 import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import com.tco.misc.BadRequestException;
 
 /**
  * @class TourConstruction
  * @brief Abstract base class for constructing and optimizing a tour.
- * 
- * The `construct` method creates a tour based on the provided places, radius, and formula.
- * The `improve` method is intended to optimize the tour. Subclasses should override these methods.
- *
- * @param places List of places in the tour.
- * @param radius Radius of the Earth for distance calculation.
- * @param formula The distance calculation formula (e.g., Haversine).
- * @param response Value that could represent optimization result (optional).
- * @return The constructed list of places.
  */
 
-
- public abstract class TourConstruction {
+public abstract class TourConstruction {
 
     private static final Logger log = LoggerFactory.getLogger(TourConstruction.class);
 
     public Places construct(Places places, double radius, String formula, Double response) throws BadRequestException {
-        int N = places.size();
-        long[][] distances = new long[N][N];
+        if (places.size() == 0) return places;
 
-        if (N == 0) return places;
-
-        CalculatorFactory calculatorFactory = new CalculatorFactory(radius);
-        DistanceCalculator calculator = getCalculator(calculatorFactory, formula);
-
-        for (int i = 0; i < N; i++) {
-            for (int j = 0; j < N; j++) {
-                if (i != j) {
-                    Place fromPlace = convertJsonToPlace(places.get(i));
-                    Place toPlace = convertJsonToPlace(places.get(j));
-                    if (fromPlace != null && toPlace != null) {
-                        distances[i][j] = calculator.between(fromPlace, toPlace, radius);
-                    } else {
-                        throw new BadRequestException();
-                    }
-                } else {
-                    distances[i][j] = 0;
-                }
-            }
-        }
-
+        long[][] distances = calculateDistanceMatrix(places, radius, formula);
         return constructTourFromDistances(places, distances);
     }
 
-    private DistanceCalculator getCalculator(CalculatorFactory calculatorFactory, String formula) throws BadRequestException {
-        if (formula == null || formula.isEmpty()) {
-            return calculatorFactory.get("vincenty");
+    private long[][] calculateDistanceMatrix(Places places, double radius, String formula) throws BadRequestException {
+        int N = places.size();
+        long[][] distances = new long[N][N];
+        DistanceCalculator calculator = getCalculator(new CalculatorFactory(radius), formula);
+
+        for (int i = 0; i < N; i++) {
+            for (int j = 0; j < N; j++) {
+                distances[i][j] = (i == j) ? 0 : calculateDistance(places.get(i), places.get(j), calculator, radius);
+            }
         }
-        return calculatorFactory.get(formula); // Reuse the factory's logic
+        return distances;
+    }
+
+    private long calculateDistance(Object from, Object to, DistanceCalculator calculator, double radius) throws BadRequestException {
+        Place fromPlace = convertJsonToPlace(from);
+        Place toPlace = convertJsonToPlace(to);
+        if (fromPlace != null && toPlace != null) {
+            return calculator.between(fromPlace, toPlace, radius);
+        } else {
+            throw new BadRequestException();
+        }
+    }
+
+    private DistanceCalculator getCalculator(CalculatorFactory calculatorFactory, String formula) throws BadRequestException {
+        return calculatorFactory.get(formula == null || formula.isEmpty() ? "vincenty" : formula);
     }
 
     private Places constructTourFromDistances(Places places, long[][] distances) {
         int N = places.size();
         int[] tour = new int[N];
         boolean[] visited = new boolean[N];
-        int current = 0;
-        tour[0] = current;
-        visited[current] = true;
-        int tourIndex = 1;
-    
+        
+        initializeTour(tour, visited);
+        
         for (int i = 1; i < N; i++) {
-            int nearest = -1;
-            long nearestDistance = Long.MAX_VALUE;
-    
-            for (int j = 0; j < N; j++) {
-                if (!visited[j] && distances[current][j] < nearestDistance) {
-                    nearest = j;
-                    nearestDistance = distances[current][j];
-                }
-            }
-    
-            tour[tourIndex++] = nearest;
+            int nearest = findNearestPlace(distances, tour[i - 1], visited);
+            tour[i] = nearest;
             visited[nearest] = true;
-            current = nearest;
         }
-    
+        
+        return buildTourPlaces(places, tour);
+    }
+
+    private void initializeTour(int[] tour, boolean[] visited) {
+        tour[0] = 0;
+        visited[0] = true;
+    }
+
+    private int findNearestPlace(long[][] distances, int current, boolean[] visited) {
+        int nearest = -1;
+        long nearestDistance = Long.MAX_VALUE;
+
+        for (int j = 0; j < distances.length; j++) {
+            if (!visited[j] && distances[current][j] < nearestDistance) {
+                nearest = j;
+                nearestDistance = distances[current][j];
+            }
+        }
+        return nearest;
+    }
+
+    private Places buildTourPlaces(Places places, int[] tour) {
         Places result = new Places();
-        for (int i = 0; i < N; i++) {
-            
-            Place place = convertJsonToPlace(places.get(tour[i]));
+        for (int index : tour) {
+            Place place = convertJsonToPlace(places.get(index));
             if (place != null) {
                 result.add(place);
             }
         }
-    
         return result;
     }
-    
 
     public void improve() {
-        
     }
 
     public Place convertJsonToPlace(Object placeObj) {
@@ -149,4 +138,3 @@ import com.tco.misc.BadRequestException;
         }
     }
 }
-
