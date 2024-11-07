@@ -46,6 +46,18 @@ public class TestGeographicLocations {
         Places allNearbyPlaces = GeographicLocations.near(centerPlace, largeDistance, earthRadius, formula, limit);
         assertTrue(allNearbyPlaces.size() <= limit, "Should return results within the specified limit even for large distances.");
     }
+    @Test
+    @DisplayName("Kjoshi01: Test high-latitude handling near the North Pole")
+    public void testHighLatitudeNearNorthPole() throws Exception {
+        Place northPolePlace = new Place(89.9, 135.0); // Near North Pole
+        int distance = 100; 
+        Places nearbyPlaces = GeographicLocations.near(northPolePlace, distance, earthRadius, formula, limit);
+        nearbyPlaces.forEach(place -> {
+        double calculatedDistance = calculateDistance(place.getLatitude(), place.getLongitude(), northPolePlace);
+        assertTrue(calculatedDistance <= distance, "Place should be within the specified distance near the North Pole.");
+    });
+}
+
 
     // Define the distance calculation function using the Haversine formula or similar.
     private double calculateDistance(double lat, double lon, Place centerPlace) {
