@@ -41,4 +41,15 @@ public class TestCredentials {
         String expectedUrl = "jdbc:mariadb://faure.cs.colostate.edu/cs314";
         assertEquals(expectedUrl, Credentials.url());
     }
+
+    @Test
+    @DisplayName("mckone52: testing when docker is enabled")
+    public void testUrlWithDockerEnabled() {
+        System.clearProperty("CS314_USE_DATABASE_TUNNEL");
+        System.setProperty("CS314_DOCKER", "true");
+
+        String expectedUrl = "jdbc:mariadb://faure.cs.colostate.edu/cs314";
+        assertEquals(expectedUrl, Credentials.url(), "Docker URL should be used when CS314_DOCKER is set to true.");
+    }
+
 }
