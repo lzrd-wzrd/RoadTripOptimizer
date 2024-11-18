@@ -502,7 +502,7 @@
 			"response": []
 		},
 		{
-			"name": "mallpass: box",
+			"name": "mallpass: keep starting location test",
 			"id": "4444b1b9-7b11-4b6d-b2c0-9a81ed16f9a1",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
