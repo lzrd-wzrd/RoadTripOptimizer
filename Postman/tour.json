@@ -503,6 +503,35 @@
 		},
 		{
 			"name": "mallpass: keep starting location test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "634acd38-f82e-4bdf-98a9-eca89372979a",
+						"exec": [
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// Define the expected first item\r",
+							"const expectedFirstPlace = {\r",
+							"    \"name\":\"N77.5 W141.2\", \"latitude\":\"77.5\", \"longitude\":\"-141.2\"\r",
+							"};\r",
+							"\r",
+							"// Get the actual response and the first place in the list\r",
+							"const actualResponse = pm.response.json();\r",
+							"const actualFirstPlace = actualResponse.places && actualResponse.places[0];\r",
+							"\r",
+							"pm.test(\"The first place in the list matches the expected entry\", function () {\r",
+							"    pm.expect(actualFirstPlace).to.deep.equal(expectedFirstPlace);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"id": "4444b1b9-7b11-4b6d-b2c0-9a81ed16f9a1",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
