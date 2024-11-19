@@ -38,5 +38,21 @@ public class TestSelect {
                                "LIMIT 0;";
         assertEquals(expectedQuery, Select.near(minLat, maxLat, minLon, maxLon, limit));
     }
+    @Test
+    @DisplayName("mckone52:Query with Negative Latitude and Longitude")
+    public void testNearNegativeCoordinates() {
+        double minLat = -90.0;
+        double maxLat = -45.0;
+        double minLon = -180.0;
+        double maxLon = -90.0;
+        int limit = 10;
+        
+        String expectedQuery = "SELECT id, name, latitude, longitude FROM world " +
+                               "WHERE latitude BETWEEN -90.0 AND -45.0 " +
+                               "AND longitude BETWEEN -180.0 AND -90.0 " +
+                               "ORDER BY id ASC " +
+                               "LIMIT 10;";
+        assertEquals(expectedQuery, Select.near(minLat, maxLat, minLon, maxLon, limit));
+    }
 
 }
