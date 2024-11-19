@@ -52,7 +52,7 @@ public class TestCredentials {
         assertEquals(expectedUrl, Credentials.url(), "Docker URL should be used when CS314_DOCKER is set to true.");
     }
     @Test
-    @DisplayName("Test URL defaults when no environment variables are set")
+    @DisplayName("kjoshi01 - Test URL defaults when no environment variables are set")
     public void testDefaultUrlBehavior() {
         System.clearProperty("CS314_USE_DATABASE_TUNNEL");
         System.clearProperty("CS314_DOCKER");
