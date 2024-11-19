@@ -136,5 +136,21 @@ public class TestTourRequest {
         Places optimizedPlaces = tourRequest.getPlaces();
         assertEquals(places.size(), optimizedPlaces.size(), "Optimized places should handle negative coordinates correctly");
     }
+
+    @Test
+    @DisplayName("c836890699-Test Illegal Argument Exception")
+    public void illegalArgument() throws BadRequestException {
+        String formula = "invalid";
+        tourRequest.setPlaces(places);
+        tourRequest.setFormula(formula);
+        Double response = 0.5;
+
+        assertThrows(BadRequestException.class, () -> {
+            tourRequest.buildResponse();
+        });
+        assertEquals(tourRequest.getEarthRadius(), earthRadius);
+        assertEquals(tourRequest.getFormula(), formula);
+        assertEquals(tourRequest.getResponse(), response);
+    }
     
 }
