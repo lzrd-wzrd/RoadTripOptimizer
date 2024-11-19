@@ -64,5 +64,17 @@ public void testEmptyListHandling() throws BadRequestException {
 
     assertTrue(optimizedCities.isEmpty(), "The optimized list should be empty when input is empty.");
 }
+@Test
+@DisplayName("kjoshi01-Test optimization with a single place")
+public void testSinglePlace() throws BadRequestException {
+    TourConstruction oneOp = new OneOptimizer();
+    Places cities = new Places();
+    cities.add(new Place(0.0, 0.0)); 
+
+    Places optimizedCities = oneOp.construct(cities, 6371.0, null, 0.7);
+
+    assertEquals(cities, optimizedCities, "Optimization should not modify a single city.");
+}
+
 
 }
