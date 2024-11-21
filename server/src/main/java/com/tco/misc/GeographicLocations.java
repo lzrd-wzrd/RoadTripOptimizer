@@ -2,6 +2,7 @@ package com.tco.misc;
 import com.tco.requests.Place;
 import com.tco.requests.Places;
 import com.tco.request.Distances;
+import java.sql.*;
 
 public class GeographicLocations {
     public static Places near(Place centerPlace, Integer distance, Double earthRadius, String formula, Integer limit) throws Exception {
@@ -38,5 +39,20 @@ public class GeographicLocations {
         for (Place otherPlace : places) distances.add(calculator.between(place, otherPlace, earthRadius));
         return distances;
     }
+
+    public static Places find(String match, Integer limit) throws Exception {
+        return Database.find(match, limit);
+    }
+    
+    public static Integer found(String match) throws Exception {
+        String sql = "SELECT COUNT(*) AS count FROM world WHERE name LIKE '%" + match + "%';";
+        try (ResultSet rs = Database.runQuery(sql)) {
+            if (rs.next()) {
+                return rs.getInt("count");
+            }
+        }
+        return 0;
+    }
+    
 }
 

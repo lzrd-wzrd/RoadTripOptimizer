@@ -29,6 +29,9 @@ public class Database {
         Statement stmt = conn.createStatement();
         return stmt.executeQuery(sql);
     }
+    public static ResultSet runQuery(String sql) throws SQLException {
+        return executeQuery(sql);
+    }
 
     private static Places convertResultSetToPlaces(ResultSet rs) throws SQLException {
         Places places = new Places();
