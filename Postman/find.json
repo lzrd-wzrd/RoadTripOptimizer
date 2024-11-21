@@ -51,6 +51,54 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "mckone52",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "7a931fef-4a11-4f93-b974-e5282ba25d5d",
+						"exec": [
+							"pm.test(\"Status code is 400\", function () {\r",
+							"    pm.response.to.have.status(400);\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "4a7773bf-b07a-4dc7-b252-f71d7cdd819b",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\": \"invalid\", \r\n  \"match\": \"pattern123\", \r\n  \"type\": [\"airport\", \"invalidtype\"], \r\n  \"where\": [\"filter1\", \"filter2\"], \r\n  \"limit\": -1 \r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
