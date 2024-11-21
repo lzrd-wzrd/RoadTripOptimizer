@@ -106,6 +106,7 @@ public class TestTourConstruction {
         for (int i = 0; i < 100; i++) {
         assertTrue(optimizedCities.contains(new Place(39.0 + i * 0.01, -104.0 + i * 0.01)), "Optimized list should contain all input places");
     }
-}
+
+    }
 
 }

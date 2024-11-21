@@ -47,10 +47,15 @@ public abstract class TourConstruction {
     private void fillDistanceMatrix(Places places, long[][] distances, DistanceCalculator calculator, double radius) throws BadRequestException {
         int N = places.size();
         for (int i = 0; i < N; i++) {
-            for (int j = 0; j < N; j++) {
-                if (i != j) {
-                    distances[i][j] = calculateDistance(places.get(i), places.get(j), calculator, radius);
-                }
+            addDistanceForPlace(i, places, distances, calculator, radius);
+        }
+    }
+
+    private void addDistanceForPlace(int i, Places places, long[][] distances, DistanceCalculator calculator, double radius) throws BadRequestException {
+        int N = places.size();
+        for (int j = 0; j < N; j++) {
+            if (i != j) {
+                distances[i][j] = calculateDistance(places.get(i), places.get(j), calculator, radius);
             }
         }
     }
@@ -115,9 +120,6 @@ public abstract class TourConstruction {
         return result;
     }
 
-    public void improve() {
-    }
-
     public Place convertJsonToPlace(Object placeObj) {
         if (placeObj instanceof Place) {
             return (Place) placeObj;
@@ -125,27 +127,27 @@ public abstract class TourConstruction {
             Map<?, ?> map = (Map<?, ?>) placeObj;
             Double latitude = extractDoubleFromMap(map, "latitude");
             Double longitude = extractDoubleFromMap(map, "longitude");
-
+ 
             if (latitude != null && longitude != null) {
                 return buildPlaceFromMap(map, latitude, longitude);
             }
         }
         return null;
     }
-
+ 
     private Double extractDoubleFromMap(Map<?, ?> map, String key) {
         if (map.get(key) != null) {
             return Double.valueOf(map.get(key).toString());
         }
         return null;
     }
-
+ 
     private Place buildPlaceFromMap(Map<?, ?> map, Double latitude, Double longitude) {
         Place place = new Place(latitude, longitude);
         setPlaceAttributes(map, place, "name", "streetAddress", "municipality", "region", "country", "postcode");
         return place;
     }
-
+ 
     private void setPlaceAttributes(Map<?, ?> map, Place place, String... attributes) {
         for (String attribute : attributes) {
             if (map.get(attribute) != null) {
@@ -153,4 +155,9 @@ public abstract class TourConstruction {
             }
         }
     }
+
+    public void improve(){
+
+    }
+
 }
