@@ -10,6 +10,39 @@ import com.tco.misc.GeographicLocations;
 
 import java.util.Map;
 
+/**
+ * The NearRequest class handles requests for finding nearby locations within a specified distance
+ * from a given place. It leverages distance calculation algorithms to determine which locations
+ * are within the defined radius and returns the results as part of the response.
+ * 
+ * Features:
+ * - Converts a generic place object (Map<String, Object>) into a strongly-typed Place object.
+ * - Uses various distance calculation algorithms via the CalculatorFactory (e.g., Vincenty).
+ * - Retrieves a list of nearby locations through the GeographicLocations utility.
+ * - Calculates the distance between the target location and nearby locations.
+ * 
+ * Responsibilities:
+ * - Validate and process request parameters such as distance, earthRadius, limit, and formula.
+ * - Generate a response containing the list of nearby locations and their calculated distances.
+ * - Handle errors and exceptions, ensuring robustness in response generation.
+ * 
+ * Required updates:
+ * - Add functionality for credentials validation and selection in future iterations.
+ * - Integrate the `GeoLoc` and `Database` modules for enhanced data retrieval and conversions.
+ * - Update the request and response schema in the configuration and Microserver layers.
+ * 
+ * Dependencies:
+ * - Logger for debugging and tracing.
+ * - GeographicLocations for finding nearby locations.
+ * - CalculatorFactory and DistanceCalculator for distance computation.
+ * - Distances utility for managing calculated distances.
+ * 
+ * Future Enhancements:
+ * - Implement schema validation for the "near" request type.
+ * - Optimize performance for large datasets and high-frequency requests.
+ */
+
+
 public class NearRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(NearRequest.class);
