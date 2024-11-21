@@ -77,7 +77,20 @@ public class TestNoOptimizer {
         assertEquals(1, result.size(), "The result should contain exactly one place.");
         assertSame(cities, result, "The result should reference the same object as the input.");
         assertEquals(singleCity, result.get(0), "The single city should remain unchanged.");
+    }
+    @Test
+    @DisplayName("kjoshi01 - Test Handling of Large Number of Places")
+    public void testLargeNumberOfPlaces() throws BadRequestException {
+        TourConstruction noOp = new NoOptimizer();
+        Places cities = new Places();
+        for (int i = 0; i < 1000; i++) {
+        cities.add(new Place(i * 1.0, i * -1.0));
+    }
+        Places result = noOp.construct(cities, 6371.0, null, 0.7);
+        assertEquals(1000, result.size(), "The result should contain all 1000 places.");
+        assertSame(cities, result, "The result should reference the same object as the input.");
 }
+
 
 
 }
