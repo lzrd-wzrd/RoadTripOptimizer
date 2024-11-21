@@ -79,7 +79,7 @@ public class TestNoOptimizer {
         assertEquals(singleCity, result.get(0), "The single city should remain unchanged.");
     }
     @Test
-    @DisplayName("kjoshi01 - Test Handling of Large Number of Places")
+    @DisplayName("kjoshi01 -Test Handling of Large Number of Places")
     public void testLargeNumberOfPlaces() throws BadRequestException {
         TourConstruction noOp = new NoOptimizer();
         Places cities = new Places();
