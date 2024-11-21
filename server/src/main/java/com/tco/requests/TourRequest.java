@@ -29,14 +29,11 @@ public class TourRequest extends Request {
     private void validateFormula() throws BadRequestException {
         try {
             CalculatorFactory factory = new CalculatorFactory(earthRadius);
+            // this.setFormula(formula);
             factory.get(formula != null ? formula : "vincenty");
-        } catch (IllegalArgumentException e) {
+        } catch (BadRequestException e) {
             throw new BadRequestException("Invalid formula: " + formula);
         }
-    }
-
-    private boolean isValidPlaces() {
-        return places != null && !places.isEmpty();
     }
 
     public Places getPlaces() {
