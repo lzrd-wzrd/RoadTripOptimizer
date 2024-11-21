@@ -64,5 +64,20 @@ public class TestNoOptimizer {
         assertEquals(0, result.size());
         assertSame(emptyPlaces, result);
     }
+    @Test
+    @DisplayName("kjoshi01-Test Handling of a Single Place")
+    public void testSinglePlace() throws BadRequestException {
+        TourConstruction noOp = new NoOptimizer();
+        Places cities = new Places();
+        Place singleCity = new Place(39.0, -104.0);
+        cities.add(singleCity);
+
+        Places result = noOp.construct(cities, 6371.0, null, 0.7);
+
+        assertEquals(1, result.size(), "The result should contain exactly one place.");
+        assertSame(cities, result, "The result should reference the same object as the input.");
+        assertEquals(singleCity, result.get(0), "The single city should remain unchanged.");
+}
+
 
 }
