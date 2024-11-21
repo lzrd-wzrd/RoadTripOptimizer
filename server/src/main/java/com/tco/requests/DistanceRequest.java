@@ -12,6 +12,38 @@ import com.tco.misc.BadRequestException;
 import com.tco.misc.DistanceCalculator;
 import com.tco.misc.CalculatorFactory;
 
+ /**
+     * Builds the response for the DistanceRequest by calculating the distances between
+     * consecutive places in the `places` list, taking into account the specified distance
+     * calculation formula and Earth radius.
+     * 
+     * Process:
+     * 1. Validates the `places` list to ensure it is not null or empty.
+     *    - If `places` is invalid, initializes empty `places` and `distances` objects and exits.
+     * 2. Handles the special case where there is only one place:
+     *    - Adds a distance of 0 to the `distances` list.
+     * 3. Initializes a distance calculator based on the specified formula (default is "vincenty").
+     * 4. Calculates distances between each pair of consecutive places, looping back to the
+     *    first place to close the loop.
+     * 
+     * Dependencies:
+     * - Uses `CalculatorFactory` to obtain a `DistanceCalculator` for the chosen formula.
+     * - Relies on helper methods (`convertToPlace` and `isValidPlaces`) to validate input and
+     *   convert objects to `Place`.
+     * 
+     * Exceptions:
+     * - Throws `BadRequestException` if the request parameters are invalid.
+     * 
+     * Logging:
+     * - Logs a trace message upon successfully building the response.
+     * 
+     * Future Improvements:
+     * - Optimize for larger datasets to reduce computational overhead.
+     * - Add support for parallel computation of distances if the `places` list is large.
+     * 
+     *  BadRequestException if the request parameters are invalid.
+     */
+
 public class DistanceRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(DistanceRequest.class);
