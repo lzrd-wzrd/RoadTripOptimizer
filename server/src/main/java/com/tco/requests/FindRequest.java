@@ -7,6 +7,24 @@ import com.tco.misc.BadRequestException;
 
 import java.util.Map;
 
+// Nolan: Initial implementation of FindRequest to handle search queries.
+// Nolan: Currently, the class takes a "match" string to search for places and a "limit" to restrict results.
+// Nolan: Retrieves matching places using GeographicLocations.find and counts the total matches.
+// Nolan: Outputs include the list of places and the number of matches found (found).
+// Nolan: This implementation works but needs improvement in edge case handling and output formatting.
+
+/*
+ * Nolan: Planned Improvements:
+ * 1. Ensure the "limit" is respected (e.g., fix the issue where 6 places are returned instead of 5).
+ * 2. Add support for returning additional place details such as county and state.
+ * 3. Validate inputs to ensure "match" and "limit" are not null or invalid.
+ * 4. Write unit tests for edge cases, including:
+ *    - Empty or null "match" values.
+ *    - Invalid limits (e.g., negative values or zero).
+ * 5. Optimize the GeographicLocations.find method to improve performance for large datasets.
+ */
+
+
 public class FindRequest extends Request {
 
     private static final transient Logger log = LoggerFactory.getLogger(FindRequest.class);
