@@ -90,7 +90,20 @@ public void testOptimizationLinear() throws BadRequestException {
     assertEquals(new Place(0.0, 0.0), optimizedCities.get(0)); 
     assertEquals(new Place(0.0, 1.0), optimizedCities.get(1)); 
     assertEquals(new Place(0.0, 3.0), optimizedCities.get(3)); 
+} 
+@Test
+@DisplayName("kjoshi01 - Test optimization with a large number of places")
+    public void testLargeNumberOfPlaces() throws BadRequestException {
+    TourConstruction oneOp = new OneOptimizer();
+    Places cities = new Places();
+    for (int i = 0; i < 1000; i++) {
+        cities.add(new Place(i * 1.0, i * -1.0));
+    }
+    Places optimizedCities = oneOp.construct(cities, 6371.0, null, 0.7);
+    assertEquals(cities.size(), optimizedCities.size(), "The number of places should remain unchanged.");
+    assertTrue(optimizedCities.containsAll(cities), "All original places should be present in the optimized tour.");
 }
+
 
 
 
