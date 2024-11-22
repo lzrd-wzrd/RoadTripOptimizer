@@ -1,5 +1,7 @@
 package com.tco.misc;
 
+import java.util.HashMap;
+
 import com.tco.requests.Place;
 import com.tco.requests.Places;
 import com.tco.misc.OneOptimizer;
@@ -99,13 +101,41 @@ public class TestTourConstruction {
     // 100 places with different coordinates
         for (int i = 0; i < 100; i++) {
         cities.add(new Place(39.0 + i * 0.01, -104.0 + i * 0.01));
+        }
+
+            Places optimizedCities = oneOp.construct(cities, 6371.0, "haversine", 0.7);
+            assertEquals(100, optimizedCities.size(), "Optimized cities list should contain all input places for a large dataset");
+            for (int i = 0; i < 100; i++) {
+            assertTrue(optimizedCities.contains(new Place(39.0 + i * 0.01, -104.0 + i * 0.01)), "Optimized list should contain all input places");
+        }
+
     }
 
-        Places optimizedCities = oneOp.construct(cities, 6371.0, "haversine", 0.7);
-        assertEquals(100, optimizedCities.size(), "Optimized cities list should contain all input places for a large dataset");
-        for (int i = 0; i < 100; i++) {
-        assertTrue(optimizedCities.contains(new Place(39.0 + i * 0.01, -104.0 + i * 0.01)), "Optimized list should contain all input places");
+    @Test
+    @DisplayName("c836890699 - Test convertJsonToPlace returns null")
+    public void convertJsonNull() throws BadRequestException {
+        TourConstruction tourConstruct = new OneOptimizer();
+        Object nullObj = new Object();
+        
+        assertEquals(null, tourConstruct.convertJsonToPlace(nullObj));
+
     }
+
+    @Test
+    @DisplayName("c836890699 - Test convertJsonToPlace With Map Object")
+    public void convertJsonMapObj() throws BadRequestException {
+        TourConstruction tourConstruct = new OneOptimizer();
+        HashMap<String, String> map = new HashMap<String, String>();
+        map.put("latitude", "5.0");
+        map.put("longitude", "50.0");
+        Place expectedPlace = new Place(5.0, 50.0);
+
+        HashMap<String, String> nullMap = new HashMap<String, String>();
+        nullMap.put("latitude", "5.0");
+        nullMap.put("longitude", null);
+        
+        assertEquals(expectedPlace, tourConstruct.convertJsonToPlace(map));
+        assertEquals(null, tourConstruct.convertJsonToPlace(nullMap));
 
     }
 
