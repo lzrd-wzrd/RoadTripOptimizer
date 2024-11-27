@@ -59,6 +59,15 @@ public class TestCredentials {
         String expectedUrl = "jdbc:mariadb://faure.cs.colostate.edu/cs314";
         assertEquals(expectedUrl, Credentials.url(), "Default URL should be used when no environment variables are set.");
 }
+@Test
+@DisplayName("mckone52:Test URL when database tunnel is enabled")
+public void testUrlWithTunnelEnabled() {
+    System.setProperty("CS314_USE_DATABASE_TUNNEL", "true");
+    System.clearProperty("CS314_DOCKER");
+
+    String expectedUrl = "jdbc:mariadb://faure.cs.colostate.edu/cs314";
+    assertEquals(expectedUrl, Credentials.url(), "Tunnel URL should be used when CS314_USE_DATABASE_TUNNEL is set to true.");
+}
 
 
 }
