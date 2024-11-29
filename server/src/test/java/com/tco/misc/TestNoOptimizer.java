@@ -90,6 +90,22 @@ public class TestNoOptimizer {
         assertEquals(1000, result.size(), "The result should contain all 1000 places.");
         assertSame(cities, result, "The result should reference the same object as the input.");
 }
+@Test
+@DisplayName("handleNullInPlacesList: Test Null Place in Places List")
+public void testNullPlaceInPlacesList() throws BadRequestException {
+    TourConstruction noOp = new NoOptimizer();
+    Places cities = new Places();
+    Place cityA = new Place(39.0, -104.0);
+    cities.add(cityA);
+    cities.add(null); // Add a null place
+
+    Places result = noOp.construct(cities, 6371.0, null, 0.7);
+
+    assertEquals(2, result.size(), "The result should contain the same number of places as the input.");
+    assertEquals(cityA, result.get(0), "The first place should remain unchanged.");
+    assertNull(result.get(1), "The second place should still be null.");
+    assertSame(cities, result, "The result should reference the same object as the input.");
+}
 
 
 
