@@ -139,4 +139,18 @@ public class TestTourConstruction {
 
     }
 
+    @Test
+    @DisplayName("Kjoshi01 - Test Place with Missing Coordinates")
+    public void testMissingCoordinates() throws BadRequestException {
+        TourConstruction oneOp = new OneOptimizer();
+        Places cities = new Places();
+        Place invalidPlace = new Place(null, null); 
+        cities.add(invalidPlace);
+        Places optimizedCities = oneOp.construct(cities, 6371.0, "haversine", 0.7);
+        assertEquals(1, optimizedCities.size(), "Optimized cities list should still include places with null coordinates");
+        assertTrue(optimizedCities.contains(invalidPlace), "Optimized cities list should include the invalid place as is");
+
+    }
+    
+
 }
