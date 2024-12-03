@@ -57,6 +57,13 @@ public class TestGeographicLocations {
         assertTrue(calculatedDistance <= distance, "Place should be within the specified distance near the North Pole.");
     });
 }
+@Test
+@DisplayName("mckone52: Test near() with null formula (should default to vincenty)")
+public void testNearWithNullFormula() throws Exception {
+    int distance = 50;
+    Places nearbyPlaces = GeographicLocations.near(centerPlace, distance, earthRadius, null, limit);
+    assertTrue(nearbyPlaces.size() <= limit, "Number of places should respect the limit.");
+}
 
 
     // Define the distance calculation function using the Haversine formula or similar.
