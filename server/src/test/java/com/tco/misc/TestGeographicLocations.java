@@ -81,4 +81,13 @@ public void testNearWithNullFormula() throws Exception {
         
         return earthRadius * c;
     }
+
+    @Test
+    @DisplayName("kjoshi01 - Simple test: Verify near() returns no places for zero distance")
+    public void testNearZeroDistance() throws Exception {
+        int distance = 0; // Zero distance
+        Places result = GeographicLocations.near(centerPlace, distance, earthRadius, formula, limit);
+        assertTrue(result.isEmpty(), "Expected no places to be returned for zero distance.");
+}
+
 }
