@@ -99,6 +99,28 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "mallpass: find dave",
+			"id": "97f565f8-d7ac-41cb-a296-8b42a129c35a",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
