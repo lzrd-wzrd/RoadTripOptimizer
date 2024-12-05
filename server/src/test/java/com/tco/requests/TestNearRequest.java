@@ -121,15 +121,19 @@ public class TestNearRequest {
     @Test
     @DisplayName("nolschro-TestBuildResponseWithEmptyPlace")
     public void testBuildResponseWithEmptyPlace() throws Exception {
-        nearRequest.setPlace(new HashMap<>()); // Empty place map
+        // Set up the request with an empty place map
+        nearRequest.setPlace(new HashMap<>());
         nearRequest.setDistance(10);
         nearRequest.setEarthRadius(3959.0);
         nearRequest.setFormula("vincenty");
         nearRequest.setLimit(5);
-    
+
         nearRequest.buildResponse();
-        assertNotNull(nearRequest.getPlaces(), "Places should not be null.");
+
+        assertNull(nearRequest.getPlaces(), "Places should be null when place map is empty.");
+        assertNull(nearRequest.getDistances(), "Distances should be null when place map is empty.");
     }
+
     
 
 }
