@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import com.tco.requests.Place;
 import com.tco.requests.Places;
 import com.tco.misc.GeographicLocations;
+import com.tco.request.Distances;
+
 
 public class TestGeographicLocations {
 
@@ -88,6 +90,41 @@ public void testNearWithNullFormula() throws Exception {
         int distance = 0; // Zero distance
         Places result = GeographicLocations.near(centerPlace, distance, earthRadius, formula, limit);
         assertTrue(result.isEmpty(), "Expected no places to be returned for zero distance.");
-}
+    }
 
+    @Test
+    @DisplayName("c836890699 - Test Distances Method")
+    public void testDistances() throws Exception {
+        Places places = new Places();
+        Place thisPlace = new Place(0.0, 0.0);
+        places.add(new Place(0.0, 90.0));
+        places.add(new Place(90.0, 0.0));
+        Distances actualDist = GeographicLocations.distances(thisPlace, places, earthRadius, formula);
+        Distances expectedDistances = new Distances();
+        expectedDistances.add(10008L);
+        expectedDistances.add(10008L);
+        assertEquals(expectedDistances, actualDist);
+
+    }
+
+    @Test
+    @DisplayName("c836890699 - Test Find Method")
+    public void testFind() throws Exception {
+        String match = "Denver";
+        Places foundPlaces = GeographicLocations.find(match, 1);
+        Places expectedPlaces = new Places();
+        Place expPlace = new Place(39.727500915527344, -104.99099731445312);
+        expPlace.put("id", "CO35");
+        expPlace.put("name", "Denver Health Heliport");
+        expectedPlaces.add(expPlace);
+        assertEquals(expectedPlaces, foundPlaces);
+    }
+
+    @Test
+    @DisplayName("c836890699 - Test Found Method")
+    public void testFound() throws Exception {
+        Integer found = GeographicLocations.found("Denver");
+        Integer expectedFound = 7;
+        assertEquals(expectedFound, found);
+    }
 }
