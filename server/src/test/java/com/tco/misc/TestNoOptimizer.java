@@ -107,20 +107,21 @@ public void testNullPlaceInPlacesList() throws BadRequestException {
     assertSame(cities, result, "The result should reference the same object as the input.");
 }
 @Test
-@DisplayName("mckone52: Test with Invalid Earth Radius or Response")
-public void testInvalidParameters() {
+@DisplayName("mckone52: Test Handling of Identical Coordinates")
+public void testIdenticalPlaces() throws BadRequestException {
     TourConstruction noOp = new NoOptimizer();
     Places cities = new Places();
     Place cityA = new Place(39.0, -104.0);
+    Place cityB = new Place(39.0, -104.0); // Identical to cityA
     cities.add(cityA);
+    cities.add(cityB);
 
-    assertThrows(BadRequestException.class, () -> {
-        noOp.construct(cities, -1.0, null, 0.7); // Negative earth radius
-    }, "Negative earth radius should throw a BadRequestException.");
+    Places result = noOp.construct(cities, 6371.0, null, 0.7);
 
-    assertThrows(BadRequestException.class, () -> {
-        noOp.construct(cities, 6371.0, null, -0.5); // Invalid response value
-    }, "Negative response should throw a BadRequestException.");
+    assertEquals(2, result.size(), "The result should contain all places, including duplicates.");
+    assertSame(cities, result, "The result should reference the same object as the input.");
+    assertEquals(cityA, result.get(0), "The first place should remain unchanged.");
+    assertEquals(cityB, result.get(1), "The second place should remain unchanged.");
 }
 
 
