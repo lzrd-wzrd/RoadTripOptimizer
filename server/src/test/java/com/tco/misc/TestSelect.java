@@ -67,7 +67,9 @@ public class TestSelect {
         int limit = 5;
     
         String query = Select.near(minLat, maxLat, minLon, maxLon, limit);
-        assertNotNull(query, "The query should not be null even with invalid coordinates.");
+        if (query == null) {
+            throw new RuntimeException("The query should not be null even with invalid coordinates.");
+        }
     }
     
 
