@@ -2,9 +2,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import com.tco.misc.Select;
-import static org.junit.Assert.fail;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.assertNotNull;
+
 
 
 public class TestSelect {
@@ -103,5 +101,5 @@ public void testNearNoMatchingResults() {
         throw new RuntimeException("Generated query does not match expected query.");
     }
 }
- 
+
 }
