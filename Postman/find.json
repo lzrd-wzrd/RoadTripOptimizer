@@ -231,6 +231,74 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "Kjoshi01:",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "296a0cd8-371f-425a-9ba6-8010d426884e",
+						"exec": [
+							"pm.test(\"Response status is HTTP 200\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response contains more places than the limit\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    // Ensure 'found' is greater than 'limit'\r",
+							"    pm.expect(jsonData).to.have.property(\"found\");\r",
+							"    pm.expect(jsonData).to.have.property(\"limit\");\r",
+							"    pm.expect(jsonData.found).to.be.greaterThan(jsonData.limit);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"All places have latitude and longitude\", () => {\r",
+							"    const jsonData = pm.response.json();\r",
+							"\r",
+							"    pm.expect(jsonData).to.have.property(\"places\").that.is.an(\"array\");\r",
+							"\r",
+							"    // Check each place for required properties\r",
+							"    jsonData.places.forEach((place) => {\r",
+							"        pm.expect(place).to.have.property(\"latitude\");\r",
+							"        pm.expect(place).to.have.property(\"longitude\");\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "6952514b-290c-4ece-aecf-2d3e6dacd0dd",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"requestType\": \"find\",\r\n    \"match\": \"dave\",\r\n    \"limit\": 5\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/find",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"find"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
