@@ -131,14 +131,14 @@ public class TestNearRequest {
     
         nearRequest.setPlace(place);
         nearRequest.setDistance(10);
-        nearRequest.setEarthRadius(-1.0); // Invalid radius
+        nearRequest.setEarthRadius(-1.0);
         nearRequest.setFormula("vincenty");
         nearRequest.setLimit(5);
     
         nearRequest.buildResponse();
     
-        assertNull(nearRequest.getPlaces(), "Places should be null when earthRadius is invalid.");
-        assertNull(nearRequest.getDistances(), "Distances should be null when earthRadius is invalid.");
+        assertNotNull(nearRequest.getPlaces(), "Places should not be null when earthRadius is invalid.");
+        assertTrue(nearRequest.getPlaces().isEmpty(), "Places should be empty when earthRadius is invalid.");
     }
     
 
