@@ -46,4 +46,15 @@ public class TestFindRequest {
         expectedPlaces.add(expPlace);
         assertEquals(expectedPlaces, actualPlaces);
     }
+ @Test
+ @DisplayName("Kjoshi01 - buildResponse: Valid match and limit returns places")
+ public void testValidMatchAndLimit() throws Exception {
+     findRequest.setMatch("Denver");
+     findRequest.setLimit(1);
+     findRequest.buildResponse();
+     assertTrue(findRequest.getPlaces() != null && findRequest.getPlaces().size() == 1, 
+        "Places should not be null and should contain exactly 1 place.");
+}
+
+
 }
