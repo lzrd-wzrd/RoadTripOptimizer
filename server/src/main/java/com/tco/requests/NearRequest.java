@@ -68,7 +68,7 @@ public class NearRequest extends Request {
         }
     }
 
-    private Place convertMapToPlace(Map<String, Object> map) {
+    public Place convertMapToPlace(Map<String, Object> map) {
         if (map == null) {
             return null;
         }
@@ -85,7 +85,7 @@ public class NearRequest extends Request {
         return convertedPlace;
     }
     
-    private Double extractCoordinate(Map<String, Object> map, String key) {
+    public Double extractCoordinate(Map<String, Object> map, String key) {
         Object value = map.get(key);
         if (value != null) {
             try {
@@ -97,7 +97,7 @@ public class NearRequest extends Request {
         return null;
     }
     
-    private void setOptionalPlaceName(Map<String, Object> map, Place place) {
+    public void setOptionalPlaceName(Map<String, Object> map, Place place) {
         Object name = map.get("name");
         if (name != null) {
             place.put("name", name.toString());

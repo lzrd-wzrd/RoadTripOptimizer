@@ -38,4 +38,55 @@ public class TestNearRequest {
         assertEquals(5, nearRequest.getPlaces().size(), "Number of places should match the limit.");
         assertEquals(5, nearRequest.getDistances().size(), "Number of distances should match the limit.");
     }
+
+    @Test
+    @DisplayName("mallpass: Null map should return null")
+    public void testConvertMapToPlaceWithNullMap() {
+        assertNull(nearRequest.convertMapToPlace(null));
+    }
+
+    @Test
+    @DisplayName("mallpass: Missing latitude or longitude should return null")
+    public void testConvertMapToPlaceWithMissingCoordinates() {
+        Map<String, Object> map = new HashMap<>();
+        map.put("latitude", 40.5762);
+
+        assertNull(nearRequest.convertMapToPlace(map));
+
+        map.remove("latitude");
+        map.put("longitude", -105.0808);
+
+        assertNull(nearRequest.convertMapToPlace(map));
+    }
+
+    @Test
+    @DisplayName("mallpass: Valid map returns Place")
+    public void testConvertMapToPlaceWithValidInput() {
+        Map<String, Object> map = new HashMap<>();
+        map.put("latitude", 40.5762);
+        map.put("longitude", -105.0808);
+        map.put("name", "Test Location");
+
+        Place place = nearRequest.convertMapToPlace(map);
+
+        assertNotNull(place);
+        assertEquals("40.5762", place.get("latitude"));
+        assertEquals("-105.0808", place.get("longitude"));
+        assertEquals("Test Location", place.get("name"));
+    }
+
+    @Test
+    @DisplayName("mallpass: Invalid latitude/longitude format logs warning and returns null")
+    public void testConvertMapToPlaceWithInvalidCoordinateFormat() {
+        Map<String, Object> map = new HashMap<>();
+        map.put("latitude", "invalid");
+        map.put("longitude", -105.0808);
+
+        assertNull(nearRequest.convertMapToPlace(map));
+
+        map.put("latitude", 40.5762);
+        map.put("longitude", "invalid");
+
+        assertNull(nearRequest.convertMapToPlace(map));
+    }
 }
