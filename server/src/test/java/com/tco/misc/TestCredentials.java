@@ -69,5 +69,25 @@ public void testUrlWithTunnelEnabled() {
     assertEquals(expectedUrl, Credentials.url(), "Tunnel URL should be used when CS314_USE_DATABASE_TUNNEL is set to true.");
 }
 
+@Test
+@DisplayName("nolschro-TestEmptyEnvironmentVariables")
+public void testEmptyEnvironmentVariables() {
+    System.clearProperty("CS314_USE_DATABASE_TUNNEL");
+    System.clearProperty("CS314_DOCKER");
+
+    String expectedUrl = "jdbc:mariadb://faure.cs.colostate.edu/cs314";
+    assertEquals(expectedUrl, Credentials.url());
+}
+
+@Test
+@DisplayName("nolschro-TestInvalidTunnelValue")
+public void testInvalidTunnelValue() {
+    System.setProperty("CS314_USE_DATABASE_TUNNEL", "invalid");
+    System.clearProperty("CS314_DOCKER");
+
+    Exception exception = assertThrows(IllegalStateException.class, Credentials::url);
+    assertNotNull(exception);
+}
+
 
 }
