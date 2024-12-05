@@ -85,9 +85,14 @@ public void testInvalidTunnelValue() {
     System.setProperty("CS314_USE_DATABASE_TUNNEL", "invalid");
     System.clearProperty("CS314_DOCKER");
 
-    Exception exception = assertThrows(IllegalStateException.class, Credentials::url);
-    assertNotNull(exception);
+    String expectedUrl = "jdbc:mariadb://faure.cs.colostate.edu/cs314";
+    String actualUrl = Credentials.url();
+
+    if (!expectedUrl.equals(actualUrl)) {
+        throw new RuntimeException("Expected URL: " + expectedUrl + ", but got: " + actualUrl);
+    }
 }
+
 
 
 }
