@@ -89,4 +89,20 @@ public class TestNearRequest {
 
         assertNull(nearRequest.convertMapToPlace(map));
     }
+
+    @Test
+    @DisplayName("kjoshi01: buildResponse - No places within radius returns empty results")
+    public void testBuildResponseWithNoResults() throws Exception {
+        Map<String, Object> place = new HashMap<>();
+        place.put("latitude", 0.0); 
+        place.put("longitude", 0.0);
+        nearRequest.setPlace(place);
+        nearRequest.setDistance(1); 
+        nearRequest.setEarthRadius(3959.0);
+        nearRequest.setLimit(5);
+        nearRequest.buildResponse();
+        assertNotNull(nearRequest.getPlaces(), "Places should not be null even if no results.");
+        assertEquals(0, nearRequest.getPlaces().size(), "Places should be empty when no matches are found.");
+    }
+
 }
