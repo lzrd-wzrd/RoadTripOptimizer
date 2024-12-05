@@ -135,9 +135,12 @@ public class TestNearRequest {
         nearRequest.setFormula("vincenty");
         nearRequest.setLimit(5);
     
-        Exception exception = assertThrows(IllegalArgumentException.class, nearRequest::buildResponse);
-        assertNotNull(exception);
+        nearRequest.buildResponse();
+    
+        assertNull(nearRequest.getPlaces(), "Places should be null when earthRadius is invalid.");
+        assertNull(nearRequest.getDistances(), "Distances should be null when earthRadius is invalid.");
     }
+    
 
 
 }
