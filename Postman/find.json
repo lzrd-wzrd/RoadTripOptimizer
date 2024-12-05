@@ -102,6 +102,107 @@
 		},
 		{
 			"name": "mallpass: find dave",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"id": "6dd59eb8-131c-4595-93a1-843633cbae66",
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"id": "910dd089-e354-4881-88a1-59cc004eba8f",
+						"exec": [
+							"const expectedResponse = {\r",
+							"    \"match\": \"dave\",\r",
+							"    \"limit\": 10,\r",
+							"    \"found\": 16,\r",
+							"    \"places\": [\r",
+							"        {\r",
+							"            \"latitude\": \"40.0332984924\",\r",
+							"            \"name\": \"Dave's Airport\",\r",
+							"            \"id\": \"0CO1\",\r",
+							"            \"longitude\": \"-105.124000549\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"35.82500076293945\",\r",
+							"            \"name\": \"Dave's Place Airport\",\r",
+							"            \"id\": \"1OK1\",\r",
+							"            \"longitude\": \"-97.80590057373047\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"43.739200592041016\",\r",
+							"            \"name\": \"Dave Libby Heliport\",\r",
+							"            \"id\": \"64ME\",\r",
+							"            \"longitude\": \"-70.31289672851562\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"38.759700775146484\",\r",
+							"            \"name\": \"Dave Nash Ranch Airport\",\r",
+							"            \"id\": \"7CO1\",\r",
+							"            \"longitude\": \"-105.38400268554688\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"39.318199157714844\",\r",
+							"            \"name\": \"Dave's Aerodrome\",\r",
+							"            \"id\": \"7NJ9\",\r",
+							"            \"longitude\": \"-75.206298828125\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"64.132858\",\r",
+							"            \"name\": \"Delta Daves Airport\",\r",
+							"            \"id\": \"AA22\",\r",
+							"            \"longitude\": \"-145.804494\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"-8.7819\",\r",
+							"            \"name\": \"Kais-Udave Helicopter landing site\",\r",
+							"            \"id\": \"AYUD\",\r",
+							"            \"longitude\": \"147.2785\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"47.809722223\",\r",
+							"            \"name\": \"Englehart (Dave's Field)\",\r",
+							"            \"id\": \"CDF3\",\r",
+							"            \"longitude\": \"-79.8111111111\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"23.641300520900003\",\r",
+							"            \"name\": \"Pandaveswar Airfield\",\r",
+							"            \"id\": \"IN-0080\",\r",
+							"            \"longitude\": \"87.348690033\"\r",
+							"        },\r",
+							"        {\r",
+							"            \"latitude\": \"47.65359878540039\",\r",
+							"            \"name\": \"Davenport Airport\",\r",
+							"            \"id\": \"K68S\",\r",
+							"            \"longitude\": \"-118.16799926757812\"\r",
+							"        }\r",
+							"    ],\r",
+							"    \"requestType\": \"find\"\r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"id": "97f565f8-d7ac-41cb-a296-8b42a129c35a",
 			"protocolProfileBehavior": {
 				"disableBodyPruning": true
@@ -109,6 +210,15 @@
 			"request": {
 				"method": "POST",
 				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\"    : \"find\",\r\n  \"match\"          : \"dave\",\r\n  \"limit\"          : 10\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
 				"url": {
 					"raw": "{{BASE_URL}}/api/find",
 					"host": [

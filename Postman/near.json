@@ -51,6 +51,81 @@
 				}
 			},
 			"response": []
+		},
+		{
+			"name": "mallpass: near test",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3d43b26d-a739-4074-a285-26adbecd4125",
+						"exec": [
+							"const expectedResponse = {\r",
+							"    \"place\": {\r",
+							"        \"latitude\": \"40.5762\",\r",
+							"        \"longitude\": \"-105.0808\"\r",
+							"    },\r",
+							"    \"distance\": 5,\r",
+							"    \"earthRadius\": 3959.0,\r",
+							"    \"formula\": \"vincenty\",\r",
+							"    \"limit\": 1,\r",
+							"    \"places\": [\r",
+							"        {\r",
+							"            \"latitude\": \"40.57160186767578\",\r",
+							"            \"name\": \"Poudre Valley Hospital Heliport\",\r",
+							"            \"id\": \"CD07\",\r",
+							"            \"longitude\": \"-105.05599975585938\"\r",
+							"        }\r",
+							"    ],\r",
+							"    \"distances\": [\r",
+							"        1\r",
+							"    ],\r",
+							"    \"requestType\": \"near\"\r",
+							"};\r",
+							"\r",
+							"const actualResponse = pm.response.json();\r",
+							"pm.test(\"Response matches the expected object\", function () {\r",
+							"pm.expect(actualResponse).to.eql(expectedResponse);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is HTTP200 status\", () => {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"id": "55084966-c29e-4d6f-a9e6-9b6b27a04119",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"requestType\"    : \"near\",\r\n  \"place\"          : {\"latitude\":\"40.5762\", \"longitude\":\"-105.0808\"},\r\n  \"distance\"       : 5,\r\n  \"earthRadius\"    : 3959,\r\n  \"formula\"        : \"vincenty\",\r\n  \"limit\"          : 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/api/near",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"api",
+						"near"
+					]
+				}
+			},
+			"response": []
 		}
 	]
 }
