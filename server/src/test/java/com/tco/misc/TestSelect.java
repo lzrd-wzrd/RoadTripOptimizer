@@ -55,36 +55,42 @@ public class TestSelect {
         assertEquals(expectedQuery, Select.near(minLat, maxLat, minLon, maxLon, limit));
     }
     
-     @Test
-     @DisplayName("nolschro-TestNearInvalidCoordinates")
-     public void testNearInvalidCoordinates() {
-       double minLat = -100.0; // Invalid latitude
-       double maxLat = 100.0;  // Invalid latitude
-       double minLon = -200.0; // Invalid longitude
-       double maxLon = 200.0;  // Invalid longitude
-       int limit = 5;
- 
-       Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-         Select.near(minLat, maxLat, minLon, maxLon, limit);
-       });
-       assertNotNull(exception);
-     }
- 
-     @Test
-     @DisplayName("nolschro-TestNearNoMatchingResults")
-     public void testNearNoMatchingResults() {
+    @Test
+    @DisplayName("nolschro-TestNearInvalidCoordinates")
+    public void testNearInvalidCoordinates() {
+        double minLat = -100.0;
+        double maxLat = 100.0;
+        double minLon = -200.0;
+        double maxLon = 200.0;  
+        int limit = 5;
+    
+        try {
+            Select.near(minLat, maxLat, minLon, maxLon, limit);
+            fail("Expected an IllegalArgumentException to be thrown");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage() != null && !e.getMessage().isEmpty());
+        }
+    }
+    
+    @Test
+    @DisplayName("nolschro-TestNearNoMatchingResults")
+    public void testNearNoMatchingResults() {
         double minLat = 90.0;
         double maxLat = 90.1;
         double minLon = 180.0;
         double maxLon = 180.1;
         int limit = 5;
- 
+    
         String expectedQuery = "SELECT id, name, latitude, longitude FROM world " +
-                            "WHERE latitude BETWEEN 90.0 AND 90.1 " +
-                            "AND longitude BETWEEN 180.0 AND 180.1 " +
-                            "ORDER BY id ASC " +
-                            "LIMIT 5;";
-        assertEquals(expectedQuery, Select.near(minLat, maxLat, minLon, maxLon, limit));
- }
+                               "WHERE latitude BETWEEN 90.0 AND 90.1 " +
+                               "AND longitude BETWEEN 180.0 AND 180.1 " +
+                               "ORDER BY id ASC " +
+                               "LIMIT 5;";
+        String actualQuery = Select.near(minLat, maxLat, minLon, maxLon, limit);
+    
+        assertNotNull(actualQuery);
+        assertEquals(expectedQuery, actualQuery);
+    }
+    
  
 }
