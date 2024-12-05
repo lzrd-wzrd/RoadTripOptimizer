@@ -105,4 +105,35 @@ public class TestNearRequest {
         assertEquals(0, nearRequest.getPlaces().size(), "Places should be empty when no matches are found.");
     }
 
+    @Test
+    @DisplayName("nolschro-TestBuildResponseWithEmptyPlace")
+    public void testBuildResponseWithEmptyPlace() throws Exception {
+        nearRequest.setPlace(new HashMap<>());
+        nearRequest.setDistance(10);
+        nearRequest.setEarthRadius(3959.0);
+        nearRequest.setFormula("vincenty");
+        nearRequest.setLimit(5);
+
+        Exception exception = assertThrows(BadRequestException.class, nearRequest::buildResponse);
+        assertNotNull(exception);
+    }
+
+    @Test
+    @DisplayName("nolschro-TestBuildResponseInvalidRadius")
+    public void testBuildResponseInvalidRadius() throws Exception {
+        Map<String, Object> place = new HashMap<>();
+        place.put("latitude", 40.5762);
+        place.put("longitude", -105.0808);
+        place.put("name", "Test Location");
+
+        nearRequest.setPlace(place);
+        nearRequest.setDistance(10);
+        nearRequest.setEarthRadius(-1.0); // Invalid radius
+        nearRequest.setFormula("vincenty");
+        nearRequest.setLimit(5);
+
+        Exception exception = assertThrows(IllegalArgumentException.class, nearRequest::buildResponse);
+        assertNotNull(exception);
+    }
+
 }
