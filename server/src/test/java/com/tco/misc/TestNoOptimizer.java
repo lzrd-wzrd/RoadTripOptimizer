@@ -91,7 +91,7 @@ public class TestNoOptimizer {
         assertSame(cities, result, "The result should reference the same object as the input.");
 }
 @Test
-@DisplayName("handleNullInPlacesList: Test Null Place in Places List")
+@DisplayName("mckone52: Test Null Place in Places List")
 public void testNullPlaceInPlacesList() throws BadRequestException {
     TourConstruction noOp = new NoOptimizer();
     Places cities = new Places();
@@ -105,6 +105,23 @@ public void testNullPlaceInPlacesList() throws BadRequestException {
     assertEquals(cityA, result.get(0), "The first place should remain unchanged.");
     assertNull(result.get(1), "The second place should still be null.");
     assertSame(cities, result, "The result should reference the same object as the input.");
+}
+@Test
+@DisplayName("mckone52: Test Handling of Identical Coordinates")
+public void testIdenticalPlaces() throws BadRequestException {
+    TourConstruction noOp = new NoOptimizer();
+    Places cities = new Places();
+    Place cityA = new Place(39.0, -104.0);
+    Place cityB = new Place(39.0, -104.0); // Identical to cityA
+    cities.add(cityA);
+    cities.add(cityB);
+
+    Places result = noOp.construct(cities, 6371.0, null, 0.7);
+
+    assertEquals(2, result.size(), "The result should contain all places, including duplicates.");
+    assertSame(cities, result, "The result should reference the same object as the input.");
+    assertEquals(cityA, result.get(0), "The first place should remain unchanged.");
+    assertEquals(cityB, result.get(1), "The second place should remain unchanged.");
 }
 
 
