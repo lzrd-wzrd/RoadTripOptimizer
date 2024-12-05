@@ -69,17 +69,39 @@ public class NearRequest extends Request {
     }
 
     private Place convertMapToPlace(Map<String, Object> map) {
-        if (map != null) {
-            Double latitude = map.get("latitude") != null ? Double.valueOf(map.get("latitude").toString()) : null;
-            Double longitude = map.get("longitude") != null ? Double.valueOf(map.get("longitude").toString()) : null;
-            if (latitude != null && longitude != null) {
-                Place convertedPlace = new Place(latitude, longitude);
-                // Optionally set other properties if they exist in the map
-                if (map.get("name") != null) convertedPlace.put("name", map.get("name").toString());
-                return convertedPlace;
+        if (map == null) {
+            return null;
+        }
+    
+        Double latitude = extractCoordinate(map, "latitude");
+        Double longitude = extractCoordinate(map, "longitude");
+    
+        if (latitude == null || longitude == null) {
+            return null;
+        }
+    
+        Place convertedPlace = new Place(latitude, longitude);
+        setOptionalPlaceName(map, convertedPlace);
+        return convertedPlace;
+    }
+    
+    private Double extractCoordinate(Map<String, Object> map, String key) {
+        Object value = map.get(key);
+        if (value != null) {
+            try {
+                return Double.valueOf(value.toString());
+            } catch (NumberFormatException e) {
+                log.warn("Invalid coordinate value for key {}: {}", key, value);
             }
         }
         return null;
+    }
+    
+    private void setOptionalPlaceName(Map<String, Object> map, Place place) {
+        Object name = map.get("name");
+        if (name != null) {
+            place.put("name", name.toString());
+        }
     }
 
     // Getters and setters for testing and deserialization
