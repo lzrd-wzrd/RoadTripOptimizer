@@ -19,7 +19,7 @@ public class TestNearRequest {
     }
 
     @Test
-    @DisplayName("buildResponse: Valid input returns places and distances")
+    @DisplayName("kjoshi01-buildResponse: Valid input returns places and distances")
     public void testBuildResponseWithValidInput() throws Exception {
         Map<String, Object> place = new HashMap<>();
         place.put("latitude", 40.5762);
